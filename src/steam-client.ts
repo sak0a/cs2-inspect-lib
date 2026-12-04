@@ -9,7 +9,8 @@ import {
     SteamClientStatus,
     SteamInspectQueueItem,
     AnalyzedInspectURL,
-    DEFAULT_STEAM_CONFIG
+    DEFAULT_STEAM_CONFIG,
+    hasSteamCredentials
 } from './types';
 import {
     SteamAuthenticationError,
@@ -129,7 +130,9 @@ export class SteamClient extends EventEmitter {
         this.steamClient.on('error', (err: Error) => {
             this.debugLog('Steam client error: ' + err.message);
             this.status = SteamClientStatus.ERROR;
-            this.emit('error', { type: 'steam', error: err });
+            // Emitting 'error' without a listener throws inside steam-user's own emit, which
+            // would also stop node-cs2's login() from seeing the error. Only forward it when observed.
+            if (this.listenerCount('error') > 0) this.emit('error', { type: 'steam', error: err });
         });
 
         this.steamClient.on('loggedOn', () => {
@@ -205,8 +208,11 @@ export class SteamClient extends EventEmitter {
             return; // Already connected
         }
 
-        if (!this.config.username || !this.config.password) {
-            throw new SteamAuthenticationError('Steam credentials are required for unmasked URL support');
+        if (!hasSteamCredentials(this.config)) {
+            throw new SteamAuthenticationError(
+                'Steam credentials are required for unmasked URL support: set refreshToken, or username and password ' +
+                    '(plus sharedSecret or maFile for accounts with the Steam Mobile Authenticator)'
+            );
         }
 
         this.status = SteamClientStatus.CONNECTING;
@@ -231,12 +237,46 @@ export class SteamClient extends EventEmitter {
             return this.waitForReady('CS2 Game Coordinator connection timeout');
         }
 
-        this.steamClient.logOn({
-            accountName: this.config.username,
-            password: this.config.password
-        });
+        await this.logIn();
+        if (this.isReady()) return; // the GC session may already be up
+        return this.waitForReady('CS2 Game Coordinator connection timeout');
+    }
 
-        return this.waitForReady('Steam connection timeout');
+    /**
+     * Log in through node-cs2's login(): refresh token first, then password with automatic
+     * Steam Guard codes from the shared secret. It never waits on a terminal prompt.
+     */
+    private async logIn(): Promise<void> {
+        if (typeof NodeCS2.login !== 'function') {
+            this.status = SteamClientStatus.ERROR;
+            throw new SteamAuthenticationError('node-cs2 2.8.0 or newer is required for Steam login');
+        }
+        const config = this.config;
+        try {
+            const result = await NodeCS2.login(this.steamClient, {
+                // Only use what was configured here; never read STEAM_* variables implicitly.
+                env: false,
+                accountName: config.username || undefined,
+                password: config.password || undefined,
+                sharedSecret: config.sharedSecret || undefined,
+                maFile: config.maFile || undefined,
+                refreshToken: config.refreshToken || undefined,
+                tokenStore: config.tokenStore || false,
+                timeout: config.loginTimeout
+            });
+            this.debugLog(`Logged into Steam via ${result.method}`, {
+                tokenSaved: result.tokenSaved,
+                warnings: result.warnings
+            });
+        } catch (error) {
+            this.status = SteamClientStatus.ERROR;
+            const failure = error as { message?: string; code?: string; eresult?: number; retryable?: boolean };
+            throw new SteamAuthenticationError(failure.message || 'Steam login failed', {
+                code: failure.code,
+                eresult: failure.eresult,
+                retryable: failure.retryable === true
+            });
+        }
     }
 
     /**

@@ -15,14 +15,23 @@ const INVALID_URL = 'invalid-url';
 const CLI_PATH = join(__dirname, '../src/cli.ts');
 
 // Helper function to run CLI commands
-function runCLI(args: string[], options: { timeout?: number; expectError?: boolean } = {}): { stdout: string; stderr: string; code: number } {
+function runCLI(
+    args: string[],
+    options: { timeout?: number; expectError?: boolean; env?: Record<string, string> } = {}
+): { stdout: string; stderr: string; code: number } {
     const { timeout = 10000, expectError = false } = options;
+    // Never pick up Steam credentials from the developer's shell
+    const env: NodeJS.ProcessEnv = Object.fromEntries(
+        Object.entries(process.env).filter(([key]) => !key.startsWith('STEAM_'))
+    );
+    Object.assign(env, options.env);
     
     try {
         const result = execFileSync(process.execPath, ['-r', 'ts-node/register/transpile-only', CLI_PATH, ...args], {
             encoding: 'utf8',
             timeout,
-            stdio: 'pipe'
+            stdio: 'pipe',
+            env
         });
         
         return {
@@ -354,6 +363,42 @@ describe('CLI Integration Tests', () => {
             ).toBe(true);
         });
 
+        it('should read Steam Guard and token options from global flags', () => {
+            const result = runCLI([
+                '--enable-steam',
+                '--steam-username', 'testuser',
+                '--steam-password', 'not-a-real-password',
+                '--steam-shared-secret', 'c2VjcmV0',
+                '--steam-token-store', '.steam-tokens',
+                'steam-status'
+            ]);
+            expect(result.code).toBe(0);
+            expect(result.stdout).toContain('Unmasked URL Support: ✅');
+            expect(result.stdout).toContain('Steam Guard secret: ✅ Set');
+            expect(result.stdout).toContain('Token store: ✅ Set');
+            expect(result.stdout).not.toContain('not-a-real-password');
+            expect(result.stdout).not.toContain('c2VjcmV0');
+        });
+
+        it('should read Steam credentials from STEAM_* environment variables', () => {
+            const result = runCLI(['--enable-steam', 'steam-status'], {
+                env: { STEAM_REFRESH_TOKEN: 'not-a-real-token' }
+            });
+            expect(result.code).toBe(0);
+            expect(result.stdout).toContain('Unmasked URL Support: ✅');
+            expect(result.stdout).toContain('Refresh token: ✅ Set');
+            expect(result.stdout).toContain('Username: ❌ Not set');
+            expect(result.stdout).not.toContain('not-a-real-token');
+        });
+
+        it('should report missing credentials when only a username is set', () => {
+            const result = runCLI(['--enable-steam', 'steam-status'], {
+                env: { STEAM_ACCOUNT_NAME: 'testuser' }
+            });
+            expect(result.code).toBe(0);
+            expect(result.stdout).toContain('Unmasked URL Support: ❌');
+        });
+
         it('should work with verbose flag', () => {
             const result = runCLI(['--verbose', 'steam-status']);
             expect(result.code).toBe(0);
@@ -378,13 +423,32 @@ describe('CLI Integration Tests', () => {
             }
         });
 
+        it('should merge steamClient from the config file with flags and environment', () => {
+            const configFile = createTempFile(JSON.stringify({
+                steamClient: { enabled: true, username: 'fileuser', rateLimitDelay: 2500 }
+            }));
+
+            try {
+                const result = runCLI(['--config', configFile, 'steam-status'], {
+                    env: { STEAM_PASSWORD: 'not-a-real-password' }
+                });
+                expect(result.code).toBe(0);
+                expect(result.stdout).toContain('Unmasked URL Support: ✅');
+                expect(result.stdout).toContain('Username: ✅ Set');
+                expect(result.stdout).toContain('Password: ✅ Set');
+                expect(result.stdout).toContain('Rate Limit: 2500ms');
+            } finally {
+                cleanupTempFile(configFile);
+            }
+        });
+
         it('should handle invalid config file', () => {
             const configFile = createTempFile('invalid json');
 
             try {
-                const result = runCLI(['--config', configFile, 'info', VALID_MASKED_URL]);
-                // Config file errors might be handled gracefully, so just check that command still works
-                expect(result.stdout).toContain('URL Information:');
+                const result = runCLI(['--config', configFile, 'info', VALID_MASKED_URL], { expectError: true });
+                expect(result.code).toBe(1);
+                expect(result.stderr).toContain('Error loading config file');
             } finally {
                 cleanupTempFile(configFile);
             }
