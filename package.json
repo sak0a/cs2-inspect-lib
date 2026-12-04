@@ -76,6 +76,7 @@
     "ts-node": "^10.9.2",
     "typescript": "^6.0.3",
     "vitepress": "^1.6.4",
+    "vitepress-plugin-group-icons": "^1.8.2",
     "vitepress-plugin-llms": "^1.15.0"
   },
   "jest": {
