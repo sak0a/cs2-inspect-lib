@@ -536,7 +536,7 @@ export const cs2inspect = new CS2Inspect();
 /**
  * Version information
  */
-export const VERSION = '5.1.2';
+export const VERSION = '5.2.0';
 
 /**
  * Library information

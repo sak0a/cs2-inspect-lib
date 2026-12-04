@@ -61,6 +61,7 @@ The client logs in with node-cs2's [`NodeCS2.login()`](https://sak0a.github.io/n
 
 Steam access is enabled when there is a `refreshToken`, or a `username` with a `password` or `tokenStore`. Only the options passed here are used; the library doesn't read `STEAM_*` variables itself.
 
+- **Username and password only:** works when Steam doesn't ask for a Steam Guard code. If it does, login fails with `STEAM_GUARD_EMAIL_REQUIRED` or `TWO_FACTOR_REQUIRED` instead of waiting for terminal input; use one of the options below.
 - **Mobile authenticator:** set `sharedSecret` or `maFile`. Logins then work unattended.
 - **Email Steam Guard:** run `npx node-cs2 login --print-token` once, answer the email code, and pass the printed token as `refreshToken`. Refresh tokens last about 200 days.
 - **Token store:** with `tokenStore`, the first password login saves a token and later starts use it. Add the directory to `.gitignore`.

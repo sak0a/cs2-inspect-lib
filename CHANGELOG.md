@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v5.2.0 - Headless Steam Guard login
+
+Release date: 2026-12-04
 
 ### Added
 - Steam login now goes through node-cs2's `NodeCS2.login()`, so Steam Guard works without a terminal prompt. New `steamClient` options: `sharedSecret` and `maFile` generate Steam Mobile Authenticator codes automatically, `refreshToken` logs in without a password, `tokenStore` saves refresh tokens and reuses them on later starts, and `loginTimeout` bounds each login attempt. A refresh token alone, or a username with a token store, now counts as configured credentials.
@@ -10,6 +12,7 @@
 
 ### Changed
 - Minimum node-cs2 dependency is 2.8.0.
+- Steam Guard no longer falls back to steam-user's terminal prompt. Username and password alone still work when Steam asks for no code. When it does, give `sharedSecret`/`maFile` (mobile authenticator) or a `refreshToken` (for example from `npx node-cs2 login --print-token`, which also handles email codes); otherwise login fails with `SteamAuthenticationError` and `context.code` `STEAM_GUARD_EMAIL_REQUIRED` or `TWO_FACTOR_REQUIRED` instead of waiting for input.
 - `getConfigInfo()` also omits `sharedSecret`, `maFile`, `refreshToken` and `tokenStore`.
 - A Steam client error during login no longer throws from steam-user's event emitter when nothing listens to the client's `error` event; the login rejects with `SteamAuthenticationError` instead.
 
