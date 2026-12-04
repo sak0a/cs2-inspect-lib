@@ -1,3 +1,7 @@
+---
+description: Use the cs2inspect command-line tool to encode, decode, inspect and validate links.
+---
+
 # Command line
 
 Install globally or use the local binary through `npx`:

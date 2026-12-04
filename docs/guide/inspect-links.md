@@ -1,3 +1,7 @@
+---
+description: The difference between embedded (masked) inspect links that decode offline and legacy S/M links that need Steam.
+---
+
 # Inspect links
 
 Two kinds of links use the same `csgo_econ_action_preview` command. Their payload determines how they are resolved.

@@ -1,3 +1,7 @@
+---
+description: Install cs2-inspect-lib, create and decode your first CS2 inspect link offline, and choose the right entry point.
+---
+
 # Getting started
 
 CS2 Inspect is a Node.js library for encoding and decoding Counter-Strike 2 inspect links. TypeScript declarations and a command-line tool ship with the package.
@@ -24,12 +28,12 @@ import {
   createInspectUrl,
   decodeMaskedUrl,
   WeaponType,
-  WeaponPaint
+  WeaponPaints
 } from 'cs2-inspect-lib'
 
 const url = createInspectUrl({
   defindex: WeaponType.AK_47,
-  paintindex: WeaponPaint.AK_47_CASE_HARDENED,
+  paintindex: WeaponPaints.AK_47.CASE_HARDENED,
   paintseed: 661,
   paintwear: 0.15
 })
@@ -50,6 +54,8 @@ Wear is stored as a 32-bit float. A value such as `0.15` may decode to `0.150000
 | Identify a link without fetching data | `analyzeUrl(url)` |
 | Create an embedded link | `createInspectUrl(item)` |
 | Support embedded and legacy links | `CS2Inspect` with [Steam integration](./steam.md) |
+| Inspect many links at once | `inspectBatch(links)` — see [batches](./item-tools.md#batch-inspection) |
+| Decode in a browser | Import from `cs2-inspect-lib/core` — see [entry points](./item-tools.md#entry-points) |
 
 The top-level functions are convenient for independent operations. Use a `CS2Inspect` instance when you want shared configuration or a Steam connection.
 
@@ -63,5 +69,9 @@ const url = createInspectUrl({
 })
 console.log(decodeMaskedUrl(url))
 ```
+
+## Using an AI assistant?
+
+The whole documentation is available as plain Markdown for LLMs: [`llms.txt`](/llms.txt) (index) and [`llms-full.txt`](/llms-full.txt) (everything in one file). Every page also has a **Copy page** button.
 
 Next: learn [which links need Steam](./inspect-links.md), or [customize an item](./creating-items.md).

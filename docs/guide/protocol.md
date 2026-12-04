@@ -1,6 +1,10 @@
+---
+description: Protobuf fields added in the September 2026 CS2 update (customnames, pet_food_expiration_date, blobdata) and compatibility notes.
+---
+
 # September 2026 protocol update
 
-This library follows the inspection schema shipped in `node-cs2` **2.5.0**, synced to the September 25, 2026 GameTracking-CS2 snapshot.
+This library follows the inspection schema from [node-cs2](https://github.com/sak0a/node-cs2). The fields below arrived in node-cs2 **2.5.0** (September 25, 2026 GameTracking-CS2 snapshot). Later node-cs2 releases, up to the current minimum of **2.7.2** (November 17, 2026 protobufs), did not change `CEconItemPreviewDataBlock`.
 
 ## What changed
 

@@ -9,7 +9,7 @@ hero:
       text: Get started
       link: /guide/getting-started
     - theme: alt
-      text: Explore the API
+      text: API reference
       link: /api
 features:
   - title: Decode locally
@@ -47,3 +47,11 @@ console.log(item.paintseed) // 661
 ## Current protocol, familiar API
 
 The September 2026 update adds multiple custom names, pet food expiration and opaque item data. Existing `customname` callers continue to work. [See the compatibility notes →](./guide/protocol.md)
+
+## Built on node-cs2
+
+Steam and Game Coordinator access comes from [node-cs2](https://github.com/sak0a/node-cs2), a Node.js client for the CS2 Game Coordinator from the same author. Use it directly if you need more than item inspection.
+
+## Support the project
+
+CS2 Inspect and node-cs2 are maintained in spare time and kept in sync with CS2 protocol updates. If they save you work, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a). ♥

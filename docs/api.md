@@ -1,6 +1,20 @@
-# API & configuration
+---
+description: Reference for the public functions, classes, entry points, configuration option and error type in cs2-inspect-lib.
+---
 
-This page covers the public workflows. The package includes TypeScript declarations for detailed signatures and editor completion.
+# API reference
+
+This page lists the public API. The package ships TypeScript declarations, so your editor shows full signatures and completion.
+
+## Entry points
+
+| Import | Contains | Runs in |
+| --- | --- | --- |
+| `cs2-inspect-lib` | Everything below | Node.js 22.12+ |
+| `cs2-inspect-lib/core` | Encoding, decoding, analysis, validation, batches, comparison, editing, enums. No Steam. | Node.js and browsers |
+| `cs2-inspect-lib/steam` | Same as the root import, including `CS2Inspect` and `SteamClientManager` | Node.js 22.12+ |
+
+Steam support uses [node-cs2](https://github.com/sak0a/node-cs2), a Game Coordinator client by the same author.
 
 ## Core functions
 
@@ -19,9 +33,25 @@ This page covers the public workflows. The package includes TypeScript declarati
 
 `inspectItem` options contain `config?: CS2InspectConfig` and `steamClient?: SteamClientManager`. Other helpers accept configuration directly.
 
+## Batches, validation & editing (5.1)
+
+All available from `cs2-inspect-lib/core`. See [the guide](./guide/item-tools.md) for behavior details.
+
+| Function | Result | Use |
+| --- | --- | --- |
+| `inspectBatch(links, options?)` | `Promise<BatchItemResult[]>` | Inspect many links with concurrency, progress and cancellation |
+| `diagnoseInspectLink(url, options?)` | `InspectDiagnostics` | Classify a link and explain why it fails, without throwing |
+| `validateWireItem(item)` | `ItemValidation` | Check an item can be encoded |
+| `validateItemData(item, options?)` | `ItemValidation` | Check weapon/paint/wear against the bundled game catalog |
+| `compareItems(before, after)` | `ItemDifference[]` | List changed fields by path |
+| `decodeInspectDocument(url)` | `InspectDocument` | Edit an embedded link while preserving unknown data |
+| `ITEM_DATA_VERSION` | `string` | Upstream commit of the bundled catalog snapshot |
+
 ## Instance API
 
 `new CS2Inspect(config?)` shares configuration across calls and manages an optional Steam connection. It exposes `createInspectUrl`, `decodeMaskedUrl`, `inspectItem`, `analyzeUrl`, `normalizeUrl`, `validateItem` and `validateUrl`.
+
+It also has `inspectBatch(links, options?)`, which uses the instance's Steam manager and configuration.
 
 Steam lifecycle methods are `initializeSteamClient()`, `isSteamClientReady()`, `getSteamClientManager()`, `getSteamClientStats()` and `disconnectSteamClient()`. Use `getConfig()` and `updateConfig(partial)` for library configuration.
 
