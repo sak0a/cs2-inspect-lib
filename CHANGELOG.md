@@ -1,5 +1,19 @@
 # Changelog
 
+## v5.1.2 - December data and protocol refresh
+
+Release date: 2026-12-04
+
+### Added
+- Re-pinned the ByMykel snapshot to `98090313`, which adds 120 knife skins across 20 knives: the new paint kits 1478–1483 (Forest DDPAT, Crimson Web, Blue Steel, Stained, Case Hardened and Boreal Forest). Generated paint enums, the per-weapon scoped paint types and versioned item data (float ranges) now include them, so `validateItemData` accepts these finishes. Existing paint indices and enum members are unchanged.
+
+### Changed
+- Minimum node-cs2 dependency is 2.7.2, which syncs CS2 protobufs through November 17, 2026 (upstream has no newer protobuf changes as of CS2 1.42.0.1). The only change is a new store pricesheet message in `base_gcmessages`; no Game Coordinator or inspect messages changed, and `CEconItemPreviewDataBlock` still matches upstream.
+- Updated locked dependencies within their existing ranges, including `eslint` 10.16.0, TypeScript ESLint 8.74.0 and `@types/node` 26.6.11. TypeScript stays on 6.0.3. Refreshed `bun.lock`.
+
+### Security
+- Unchanged: `adm-zip` < 0.6 through `steam-user` 5.3.0 (still the latest release) remains the only runtime advisory, with no compatible upstream fix yet.
+
 ## v5.1.1 - Dependency and data refresh
 
 Release date: 2026-11-13
