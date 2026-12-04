@@ -1,6 +1,6 @@
 {
   "source": "ByMykel/CSGO-API",
-  "commit": "9282a816ccad8a2dc0299deefe2e67e9497a1d47",
+  "commit": "980903137a1de328238de4d2c992b7bb072d7133",
   "weapons": [
     {
       "id": "base_weapon-weapon_deagle",
@@ -4712,6 +4712,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-8fbba885cc85",
+      "name": "★ Bayonet | Blue Steel",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-8971b2788887",
       "name": "★ Bayonet | Blue Steel",
       "weapon": {
@@ -4744,6 +4760,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-d1db95136672",
+      "name": "★ Bayonet | Stained",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-39cf8d0afb88",
       "name": "★ Bayonet | Stained",
       "weapon": {
@@ -4756,6 +4788,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-9750fc656ed3",
+      "name": "★ Bayonet | Case Hardened",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -4840,6 +4888,22 @@
       "max_float": 0.85
     },
     {
+      "id": "skin-a0d52e5e94a3",
+      "name": "★ Bayonet | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-ed403650211b",
       "name": "★ Bayonet | Forest DDPAT",
       "weapon": {
@@ -4852,6 +4916,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-2c0da9938ff0",
+      "name": "★ Bayonet | Boreal Forest",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -4886,6 +4966,22 @@
       "paint_index": "578",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-fab51dff3be3",
+      "name": "★ Bayonet | Crimson Web",
+      "weapon": {
+        "id": "weapon_bayonet",
+        "weapon_id": 500,
+        "name": "Bayonet"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-974ea309f5e2",
@@ -11977,6 +12073,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-0eb6f6753417",
+      "name": "★ Butterfly Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-379727014f65",
       "name": "★ Butterfly Knife | Blue Steel",
       "weapon": {
@@ -12009,6 +12121,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-f8c41df3eca0",
+      "name": "★ Butterfly Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-c537f6da0a92",
       "name": "★ Butterfly Knife | Stained",
       "weapon": {
@@ -12021,6 +12149,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-a970234402ae",
+      "name": "★ Butterfly Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -12105,6 +12249,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-c3366d0b2b1c",
+      "name": "★ Butterfly Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-a54b82c79b59",
       "name": "★ Butterfly Knife | Forest DDPAT",
       "weapon": {
@@ -12117,6 +12277,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-bd2b4dc67a38",
+      "name": "★ Butterfly Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -12151,6 +12327,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-4ee2941d7282",
+      "name": "★ Butterfly Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_butterfly",
+        "weapon_id": 515,
+        "name": "Butterfly Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-6c3fbb89c658",
@@ -12432,6 +12624,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-13836f90542b",
+      "name": "★ Survival Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-73f3147d83c0",
       "name": "★ Survival Knife | Blue Steel",
       "weapon": {
@@ -12464,6 +12672,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-e4e2e9641eee",
+      "name": "★ Survival Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-2501d0454acd",
       "name": "★ Survival Knife | Stained",
       "weapon": {
@@ -12476,6 +12700,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-73683d0058ca",
+      "name": "★ Survival Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -12512,6 +12752,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-d1d207eb0c92",
+      "name": "★ Survival Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-b862260eaab4",
       "name": "★ Survival Knife | Forest DDPAT",
       "weapon": {
@@ -12528,6 +12784,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-cf7db39541e3",
+      "name": "★ Survival Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-ab09205a25f2",
       "name": "★ Survival Knife | Boreal Forest",
       "weapon": {
@@ -12540,6 +12812,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-5eab8582ce92",
+      "name": "★ Survival Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_canis",
+        "weapon_id": 518,
+        "name": "Survival Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -12823,6 +13111,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-a63a4ae56a82",
+      "name": "★ Paracord Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-f4f90ddca20f",
       "name": "★ Paracord Knife | Blue Steel",
       "weapon": {
@@ -12855,6 +13159,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-786a193eaa38",
+      "name": "★ Paracord Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-994b6de08816",
       "name": "★ Paracord Knife | Stained",
       "weapon": {
@@ -12867,6 +13187,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-427a691388a3",
+      "name": "★ Paracord Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -12903,6 +13239,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-3ce39083c905",
+      "name": "★ Paracord Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-f1ce06c34b2f",
       "name": "★ Paracord Knife | Forest DDPAT",
       "weapon": {
@@ -12919,6 +13271,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-7648d2a93307",
+      "name": "★ Paracord Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-e9e62a04a708",
       "name": "★ Paracord Knife | Boreal Forest",
       "weapon": {
@@ -12931,6 +13299,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-878b8eb3c41d",
+      "name": "★ Paracord Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_cord",
+        "weapon_id": 517,
+        "name": "Paracord Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -13063,6 +13447,22 @@
       "max_float": 0.26
     },
     {
+      "id": "skin-4f114311909c",
+      "name": "★ Classic Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-13ba1eb95418",
       "name": "★ Classic Knife | Blue Steel",
       "weapon": {
@@ -13075,6 +13475,22 @@
         "name": "Blue Steel"
       },
       "paint_index": "42",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-e7eab7001c90",
+      "name": "★ Classic Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
       "min_float": 0,
       "max_float": 1
     },
@@ -13095,6 +13511,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-f3c59f2ccd6a",
+      "name": "★ Classic Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-1b7d2e83fc9d",
       "name": "★ Classic Knife | Case Hardened",
       "weapon": {
@@ -13109,6 +13541,22 @@
       "paint_index": "44",
       "min_float": 0,
       "max_float": 1
+    },
+    {
+      "id": "skin-b25a8ebca2d7",
+      "name": "★ Classic Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-279a628a0640",
@@ -13127,6 +13575,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-3a3ae6d2dbd9",
+      "name": "★ Classic Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-dda379bcb54d",
       "name": "★ Classic Knife | Boreal Forest",
       "weapon": {
@@ -13139,6 +13603,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-b6b4fd5441ec",
+      "name": "★ Classic Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_css",
+        "weapon_id": 503,
+        "name": "Classic Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -13507,6 +13987,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-b5a812e043f8",
+      "name": "★ Falchion Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-c8bb6eea54ce",
       "name": "★ Falchion Knife | Blue Steel",
       "weapon": {
@@ -13539,6 +14035,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-22a634282646",
+      "name": "★ Falchion Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-964697eb04aa",
       "name": "★ Falchion Knife | Stained",
       "weapon": {
@@ -13551,6 +14063,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-f8d78ce2c93b",
+      "name": "★ Falchion Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -13635,6 +14163,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-88bf0ab5bb39",
+      "name": "★ Falchion Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-dede85df9a84",
       "name": "★ Falchion Knife | Forest DDPAT",
       "weapon": {
@@ -13647,6 +14191,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-61e04627acef",
+      "name": "★ Falchion Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -13681,6 +14241,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-5bcf635d0460",
+      "name": "★ Falchion Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_falchion",
+        "weapon_id": 512,
+        "name": "Falchion Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-5a6cdbf82422",
@@ -14063,6 +14639,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-305bbf14d8dd",
+      "name": "★ Flip Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-202cf7145f74",
       "name": "★ Flip Knife | Blue Steel",
       "weapon": {
@@ -14095,6 +14687,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-df1ca2cfa459",
+      "name": "★ Flip Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-1b555a34a243",
       "name": "★ Flip Knife | Stained",
       "weapon": {
@@ -14107,6 +14715,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-c5457a2ff2a5",
+      "name": "★ Flip Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -14191,6 +14815,22 @@
       "max_float": 0.85
     },
     {
+      "id": "skin-b74285c4f1b1",
+      "name": "★ Flip Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-a0b0805f9c1d",
       "name": "★ Flip Knife | Forest DDPAT",
       "weapon": {
@@ -14203,6 +14843,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-33e2ac3d3994",
+      "name": "★ Flip Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -14237,6 +14893,22 @@
       "paint_index": "578",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-a866ff310eb8",
+      "name": "★ Flip Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_flip",
+        "weapon_id": 505,
+        "name": "Flip Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-5bda95544824",
@@ -14619,6 +15291,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-550e5264d439",
+      "name": "★ Gut Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-56da0f69874d",
       "name": "★ Gut Knife | Blue Steel",
       "weapon": {
@@ -14651,6 +15339,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-49ba9be29947",
+      "name": "★ Gut Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-0193aa320ffe",
       "name": "★ Gut Knife | Stained",
       "weapon": {
@@ -14663,6 +15367,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-f61a24036c04",
+      "name": "★ Gut Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -14747,6 +15467,22 @@
       "max_float": 0.85
     },
     {
+      "id": "skin-7940668ca5ac",
+      "name": "★ Gut Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-1e6bf3fc8157",
       "name": "★ Gut Knife | Forest DDPAT",
       "weapon": {
@@ -14759,6 +15495,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-fecad6eae973",
+      "name": "★ Gut Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -14793,6 +15545,22 @@
       "paint_index": "578",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-28f09610fb89",
+      "name": "★ Gut Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_gut",
+        "weapon_id": 506,
+        "name": "Gut Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-7504048c7e1c",
@@ -15074,6 +15842,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-c7022c5196b6",
+      "name": "★ Navaja Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-536904f0cf99",
       "name": "★ Navaja Knife | Blue Steel",
       "weapon": {
@@ -15106,6 +15890,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-e28d60c4ec94",
+      "name": "★ Navaja Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-9be2a16f0d99",
       "name": "★ Navaja Knife | Stained",
       "weapon": {
@@ -15118,6 +15918,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-3db7c5ec80ea",
+      "name": "★ Navaja Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -15154,6 +15970,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-1fcfc1b401aa",
+      "name": "★ Navaja Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-8a222aaedec8",
       "name": "★ Navaja Knife | Forest DDPAT",
       "weapon": {
@@ -15170,6 +16002,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-dc859a8d4ed2",
+      "name": "★ Navaja Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-c2d700bf69aa",
       "name": "★ Navaja Knife | Boreal Forest",
       "weapon": {
@@ -15182,6 +16030,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-0a9d38b9ceb5",
+      "name": "★ Navaja Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_gypsy_jackknife",
+        "weapon_id": 520,
+        "name": "Navaja Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -15566,6 +16430,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-0d5dea8ab367",
+      "name": "★ Karambit | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-648d6470a3f9",
       "name": "★ Karambit | Blue Steel",
       "weapon": {
@@ -15598,6 +16478,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-09727b10305b",
+      "name": "★ Karambit | Stained",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-00ad6b64e94d",
       "name": "★ Karambit | Stained",
       "weapon": {
@@ -15610,6 +16506,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-a9cc5047fe78",
+      "name": "★ Karambit | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -15694,6 +16606,22 @@
       "max_float": 0.85
     },
     {
+      "id": "skin-578ef64fc1b9",
+      "name": "★ Karambit | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-0b8c896de2ea",
       "name": "★ Karambit | Forest DDPAT",
       "weapon": {
@@ -15706,6 +16634,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-08543e72e20b",
+      "name": "★ Karambit | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -15740,6 +16684,22 @@
       "paint_index": "578",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-fddb7072d791",
+      "name": "★ Karambit | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_karambit",
+        "weapon_id": 507,
+        "name": "Karambit"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-8370ef040f98",
@@ -15870,6 +16830,22 @@
       "max_float": 0.26
     },
     {
+      "id": "skin-14013b6a3052",
+      "name": "★ Kukri Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-bc9e87f3c013",
       "name": "★ Kukri Knife | Blue Steel",
       "weapon": {
@@ -15882,6 +16858,22 @@
         "name": "Blue Steel"
       },
       "paint_index": "42",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-9cce4f47aa08",
+      "name": "★ Kukri Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
       "min_float": 0,
       "max_float": 1
     },
@@ -15902,6 +16894,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-30c65455ae59",
+      "name": "★ Kukri Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-c6064f381a53",
       "name": "★ Kukri Knife | Case Hardened",
       "weapon": {
@@ -15916,6 +16924,22 @@
       "paint_index": "44",
       "min_float": 0,
       "max_float": 1
+    },
+    {
+      "id": "skin-48943ec48e3b",
+      "name": "★ Kukri Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-cda0246a9c0b",
@@ -15934,6 +16958,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-03e8b781954d",
+      "name": "★ Kukri Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-2b40712cfff1",
       "name": "★ Kukri Knife | Boreal Forest",
       "weapon": {
@@ -15946,6 +16986,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-6c9a87046256",
+      "name": "★ Kukri Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_kukri",
+        "weapon_id": 526,
+        "name": "Kukri Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -16314,6 +17370,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-d6639bd5f897",
+      "name": "★ M9 Bayonet | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-50f7716ec9b0",
       "name": "★ M9 Bayonet | Blue Steel",
       "weapon": {
@@ -16346,6 +17418,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-5d8f626b1466",
+      "name": "★ M9 Bayonet | Stained",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-bab9cbb31702",
       "name": "★ M9 Bayonet | Stained",
       "weapon": {
@@ -16358,6 +17446,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-9e90ce716d4d",
+      "name": "★ M9 Bayonet | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -16442,6 +17546,22 @@
       "max_float": 0.85
     },
     {
+      "id": "skin-890678bceec9",
+      "name": "★ M9 Bayonet | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-94c797045c14",
       "name": "★ M9 Bayonet | Forest DDPAT",
       "weapon": {
@@ -16454,6 +17574,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-866fc5bf45d4",
+      "name": "★ M9 Bayonet | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -16488,6 +17624,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-9bdde469e80e",
+      "name": "★ M9 Bayonet | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_m9_bayonet",
+        "weapon_id": 508,
+        "name": "M9 Bayonet"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-34b5bf84f96f",
@@ -16769,6 +17921,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-4ae1963e6fec",
+      "name": "★ Nomad Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-74c3177ae694",
       "name": "★ Nomad Knife | Blue Steel",
       "weapon": {
@@ -16801,6 +17969,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-38ef3b6db7e2",
+      "name": "★ Nomad Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-f4a9c9dd0929",
       "name": "★ Nomad Knife | Stained",
       "weapon": {
@@ -16813,6 +17997,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-24689d1d5a26",
+      "name": "★ Nomad Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -16849,6 +18049,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-7165a8ff4a2e",
+      "name": "★ Nomad Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-e2a1996dee0f",
       "name": "★ Nomad Knife | Forest DDPAT",
       "weapon": {
@@ -16865,6 +18081,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-a3a6bad82f5e",
+      "name": "★ Nomad Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-098853240a06",
       "name": "★ Nomad Knife | Boreal Forest",
       "weapon": {
@@ -16877,6 +18109,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-c5d9b9889f59",
+      "name": "★ Nomad Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_outdoor",
+        "weapon_id": 521,
+        "name": "Nomad Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -17261,6 +18509,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-a5f1009376a7",
+      "name": "★ Shadow Daggers | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-18cf28ac2064",
       "name": "★ Shadow Daggers | Blue Steel",
       "weapon": {
@@ -17293,6 +18557,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-ad908c95af52",
+      "name": "★ Shadow Daggers | Stained",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-1601c5aa4c49",
       "name": "★ Shadow Daggers | Stained",
       "weapon": {
@@ -17305,6 +18585,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-6a8741095280",
+      "name": "★ Shadow Daggers | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -17389,6 +18685,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-6be4b182f6d3",
+      "name": "★ Shadow Daggers | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-2ecb83228816",
       "name": "★ Shadow Daggers | Forest DDPAT",
       "weapon": {
@@ -17401,6 +18713,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-8e78db20d3ac",
+      "name": "★ Shadow Daggers | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -17435,6 +18763,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-4f5fa6cf319b",
+      "name": "★ Shadow Daggers | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_push",
+        "weapon_id": 516,
+        "name": "Shadow Daggers"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-9d5772347e88",
@@ -17716,6 +19060,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-794fa5b075ec",
+      "name": "★ Skeleton Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-2256804e0df0",
       "name": "★ Skeleton Knife | Blue Steel",
       "weapon": {
@@ -17748,6 +19108,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-aec5cd89039c",
+      "name": "★ Skeleton Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-2148778af5b2",
       "name": "★ Skeleton Knife | Stained",
       "weapon": {
@@ -17760,6 +19136,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-e5de76312ae8",
+      "name": "★ Skeleton Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -17796,6 +19188,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-d6e12fd823c7",
+      "name": "★ Skeleton Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-221b5f664eb6",
       "name": "★ Skeleton Knife | Forest DDPAT",
       "weapon": {
@@ -17812,6 +19220,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-3e48147f9092",
+      "name": "★ Skeleton Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-25d46ceb0c67",
       "name": "★ Skeleton Knife | Boreal Forest",
       "weapon": {
@@ -17824,6 +19248,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-d852236bcf53",
+      "name": "★ Skeleton Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_skeleton",
+        "weapon_id": 525,
+        "name": "Skeleton Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -18107,6 +19547,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-e5ed44397f51",
+      "name": "★ Stiletto Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-b81b784b6f1f",
       "name": "★ Stiletto Knife | Blue Steel",
       "weapon": {
@@ -18139,6 +19595,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-6b26679ae906",
+      "name": "★ Stiletto Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-f68bbee06eed",
       "name": "★ Stiletto Knife | Stained",
       "weapon": {
@@ -18151,6 +19623,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-2609a32eb363",
+      "name": "★ Stiletto Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -18187,6 +19675,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-354339f562fb",
+      "name": "★ Stiletto Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-269c23931264",
       "name": "★ Stiletto Knife | Forest DDPAT",
       "weapon": {
@@ -18203,6 +19707,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-571e546e2cd8",
+      "name": "★ Stiletto Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-7891705d6ea2",
       "name": "★ Stiletto Knife | Boreal Forest",
       "weapon": {
@@ -18215,6 +19735,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-1626c2f805fa",
+      "name": "★ Stiletto Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_stiletto",
+        "weapon_id": 522,
+        "name": "Stiletto Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -18599,6 +20135,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-5bfb28ad5a4d",
+      "name": "★ Bowie Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-f83162880676",
       "name": "★ Bowie Knife | Blue Steel",
       "weapon": {
@@ -18631,6 +20183,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-f4fa062a536e",
+      "name": "★ Bowie Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-54fdbad83f86",
       "name": "★ Bowie Knife | Stained",
       "weapon": {
@@ -18643,6 +20211,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-5f2c2c92b515",
+      "name": "★ Bowie Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -18727,6 +20311,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-3e1b2d689a64",
+      "name": "★ Bowie Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-94a6cb78d4c9",
       "name": "★ Bowie Knife | Forest DDPAT",
       "weapon": {
@@ -18739,6 +20339,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-66d11946bdd4",
+      "name": "★ Bowie Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -18773,6 +20389,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-14264c68cfd3",
+      "name": "★ Bowie Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_survival_bowie",
+        "weapon_id": 514,
+        "name": "Bowie Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-9309cf0662b7",
@@ -19155,6 +20787,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-ce90eacc2cd6",
+      "name": "★ Huntsman Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-3def30b16491",
       "name": "★ Huntsman Knife | Blue Steel",
       "weapon": {
@@ -19187,6 +20835,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-0f96e12b5c05",
+      "name": "★ Huntsman Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-705833a883f2",
       "name": "★ Huntsman Knife | Stained",
       "weapon": {
@@ -19199,6 +20863,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-ab52c62fa968",
+      "name": "★ Huntsman Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -19299,6 +20979,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-5e7465836143",
+      "name": "★ Huntsman Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-dc7691ba7cab",
       "name": "★ Huntsman Knife | Forest DDPAT",
       "weapon": {
@@ -19311,6 +21007,22 @@
         "name": "Forest DDPAT"
       },
       "paint_index": "5",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-402119fa12b6",
+      "name": "★ Huntsman Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -19345,6 +21057,22 @@
       "paint_index": "579",
       "min_float": 0,
       "max_float": 0.5
+    },
+    {
+      "id": "skin-aad18179e45c",
+      "name": "★ Huntsman Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_tactical",
+        "weapon_id": 509,
+        "name": "Huntsman Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
+      "min_float": 0.06,
+      "max_float": 0.8
     },
     {
       "id": "skin-50822c2f44f9",
@@ -19610,6 +21338,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-44dfc3020e7e",
+      "name": "★ Ursus Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-2edd5b788f70",
       "name": "★ Ursus Knife | Blue Steel",
       "weapon": {
@@ -19642,6 +21386,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-f6c7d7a48c3f",
+      "name": "★ Ursus Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-c8c6bbd54e07",
       "name": "★ Ursus Knife | Stained",
       "weapon": {
@@ -19654,6 +21414,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-a97b9e809f9b",
+      "name": "★ Ursus Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -19690,6 +21466,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-4ed6a2dbfbdb",
+      "name": "★ Ursus Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-bbdcf11905dc",
       "name": "★ Ursus Knife | Forest DDPAT",
       "weapon": {
@@ -19706,6 +21498,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-ea8c39abdfca",
+      "name": "★ Ursus Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-4a69e16edbbb",
       "name": "★ Ursus Knife | Boreal Forest",
       "weapon": {
@@ -19718,6 +21526,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-24277437c534",
+      "name": "★ Ursus Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_ursus",
+        "weapon_id": 519,
+        "name": "Ursus Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
@@ -20001,6 +21825,22 @@
       "max_float": 0.08
     },
     {
+      "id": "skin-9c253b336efb",
+      "name": "★ Talon Knife | Blue Steel",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "aq_blued_knife",
+        "name": "Blue Steel"
+      },
+      "paint_index": "1480",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-626085828c3d",
       "name": "★ Talon Knife | Blue Steel",
       "weapon": {
@@ -20033,6 +21873,22 @@
       "max_float": 0.5
     },
     {
+      "id": "skin-c233a00e2195",
+      "name": "★ Talon Knife | Stained",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "aq_forced_knife",
+        "name": "Stained"
+      },
+      "paint_index": "1481",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
       "id": "skin-0788e11cab11",
       "name": "★ Talon Knife | Stained",
       "weapon": {
@@ -20045,6 +21901,22 @@
         "name": "Stained"
       },
       "paint_index": "43",
+      "min_float": 0,
+      "max_float": 1
+    },
+    {
+      "id": "skin-b898b4780ddd",
+      "name": "★ Talon Knife | Case Hardened",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "aq_oiled_knife",
+        "name": "Case Hardened"
+      },
+      "paint_index": "1482",
       "min_float": 0,
       "max_float": 1
     },
@@ -20081,6 +21953,22 @@
       "max_float": 1
     },
     {
+      "id": "skin-ff7e0f49dcc9",
+      "name": "★ Talon Knife | Forest DDPAT",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "hy_ddpat_knife",
+        "name": "Forest DDPAT"
+      },
+      "paint_index": "1478",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-f67b48be764e",
       "name": "★ Talon Knife | Forest DDPAT",
       "weapon": {
@@ -20097,6 +21985,22 @@
       "max_float": 0.8
     },
     {
+      "id": "skin-df1923c76391",
+      "name": "★ Talon Knife | Boreal Forest",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "hy_forest_boreal_knife",
+        "name": "Boreal Forest"
+      },
+      "paint_index": "1483",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
       "id": "skin-87e3087a80d2",
       "name": "★ Talon Knife | Boreal Forest",
       "weapon": {
@@ -20109,6 +22013,22 @@
         "name": "Boreal Forest"
       },
       "paint_index": "77",
+      "min_float": 0.06,
+      "max_float": 0.8
+    },
+    {
+      "id": "skin-29d17854f885",
+      "name": "★ Talon Knife | Crimson Web",
+      "weapon": {
+        "id": "weapon_knife_widowmaker",
+        "weapon_id": 523,
+        "name": "Talon Knife"
+      },
+      "pattern": {
+        "id": "hy_webs_knife",
+        "name": "Crimson Web"
+      },
+      "paint_index": "1479",
       "min_float": 0.06,
       "max_float": 0.8
     },
