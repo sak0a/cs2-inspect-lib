@@ -9,12 +9,16 @@ import {
     SteamClientStatus,
     AnalyzedInspectURL,
     SteamInspectResult,
-    EconItem
+    EconItem,
+    hasSteamCredentials
 } from './types';
 import {
     SteamNotReadyError,
     SteamInspectionError
 } from './errors';
+
+/** Credentials and secrets that getConfigInfo() never returns */
+type SteamSecretKey = 'username' | 'password' | 'apiKey' | 'sharedSecret' | 'maFile' | 'refreshToken' | 'tokenStore';
 
 /**
  * Manager class for Steam client operations
@@ -54,7 +58,7 @@ export class SteamClientManager {
             return;
         }
 
-        if (!this.config.username || !this.config.password) {
+        if (!hasSteamCredentials(this.config)) {
             this.debugLog('Steam credentials not provided - unmasked URL support disabled');
             return;
         }
@@ -262,16 +266,14 @@ export class SteamClientManager {
      * Check if unmasked URL support is enabled
      */
     public isUnmaskedUrlSupportEnabled(): boolean {
-        return this.config.enabled === true && 
-               Boolean(this.config.username) && 
-               Boolean(this.config.password);
+        return this.config.enabled === true && hasSteamCredentials(this.config);
     }
 
     /**
      * Get configuration information (without sensitive data)
      */
-    public getConfigInfo(): Omit<SteamClientConfig, 'username' | 'password' | 'apiKey'> {
-        const { username, password, apiKey, ...safeConfig } = this.config;
+    public getConfigInfo(): Omit<SteamClientConfig, SteamSecretKey> {
+        const { username, password, apiKey, sharedSecret, maFile, refreshToken, tokenStore, ...safeConfig } = this.config;
         return safeConfig;
     }
 

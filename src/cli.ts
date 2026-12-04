@@ -10,7 +10,7 @@ import { Command } from 'commander';
 import { readFileSync, writeFileSync } from 'fs';
 import { CS2Inspect, WeaponType, ItemRarity, EconItem, VERSION } from './index';
 import { CS2InspectError } from './errors';
-import { CS2InspectConfig, DEFAULT_CONFIG } from './types';
+import { CS2InspectConfig, DEFAULT_CONFIG, SteamClientConfig, hasSteamCredentials } from './types';
 
 const program = new Command();
 
@@ -25,9 +25,30 @@ program
     .option('-v, --verbose', 'enable verbose output')
     .option('--no-validate', 'disable input validation')
     .option('--config <file>', 'load configuration from JSON file')
-    .option('--steam-username <username>', 'Steam username for unmasked URL support')
-    .option('--steam-password <password>', 'Steam password for unmasked URL support')
+    .option('--steam-username <username>', 'Steam account name (env: STEAM_ACCOUNT_NAME or STEAM_USERNAME)')
+    .option('--steam-password <password>', 'Steam password (env: STEAM_PASSWORD)')
+    .option('--steam-shared-secret <secret>', 'Steam Mobile Authenticator shared secret for automatic Steam Guard codes (env: STEAM_SHARED_SECRET)')
+    .option('--steam-mafile <path>', 'Steam Desktop Authenticator .maFile instead of a shared secret (env: STEAM_MAFILE)')
+    .option('--steam-refresh-token <token>', 'Steam refresh token, used before the password (env: STEAM_REFRESH_TOKEN)')
+    .option('--steam-token-store <dir>', 'directory to save and reuse refresh tokens (env: STEAM_TOKEN_STORE)')
     .option('--enable-steam', 'enable Steam client for unmasked URLs');
+
+/**
+ * Steam client settings from the global flags, falling back to STEAM_* environment
+ * variables so secrets don't have to be passed on the command line.
+ */
+function steamConfigFromOptions(parent: any = {}): SteamClientConfig {
+    const env = process.env;
+    return {
+        enabled: parent.enableSteam || undefined,
+        username: parent.steamUsername || env.STEAM_ACCOUNT_NAME || env.STEAM_USERNAME,
+        password: parent.steamPassword || env.STEAM_PASSWORD,
+        sharedSecret: parent.steamSharedSecret || env.STEAM_SHARED_SECRET,
+        maFile: parent.steamMafile || env.STEAM_MAFILE,
+        refreshToken: parent.steamRefreshToken || env.STEAM_REFRESH_TOKEN,
+        tokenStore: parent.steamTokenStore || env.STEAM_TOKEN_STORE
+    };
+}
 
 /**
  * Decode command
@@ -41,26 +62,22 @@ program
     .option('--force-steam', 'force use of Steam client even for masked URLs')
     .action(async (url: string, options) => {
         try {
-            const config = loadConfig(options.parent?.config, {
-                validateInput: !options.parent?.noValidate,
-                enableLogging: options.parent?.verbose,
-                steamClient: {
-                    enabled: options.parent?.enableSteam || false,
-                    username: options.parent?.steamUsername,
-                    password: options.parent?.steamPassword
-                }
+            const config = loadConfig(program.opts().config, {
+                validateInput: program.opts().validate !== false,
+                enableLogging: program.opts().verbose,
+                steamClient: steamConfigFromOptions(program.opts())
             });
 
             const cs2 = new CS2Inspect(config);
 
-            if (options.parent?.verbose) {
+            if (program.opts().verbose) {
                 console.log('Analyzing URL...');
             }
 
             // First analyze the URL
             const analyzed = cs2.analyzeUrl(url);
 
-            if (options.parent?.verbose) {
+            if (program.opts().verbose) {
                 console.log('URL type:', analyzed.url_type);
                 if (analyzed.url_type === 'unmasked') {
                     console.log('Market ID:', analyzed.market_id);
@@ -74,24 +91,26 @@ program
 
             // Handle different URL types
             if (analyzed.url_type === 'masked' && !options.forceSteam) {
-                if (options.parent?.verbose) {
+                if (program.opts().verbose) {
                     console.log('Decoding protobuf data...');
                 }
                 item = cs2.decodeInspectUrl(url);
             } else if (analyzed.url_type === 'unmasked' || options.forceSteam) {
-                if (!config.steamClient?.enabled || !config.steamClient?.username || !config.steamClient?.password) {
+                if (!config.steamClient?.enabled || !hasSteamCredentials(config.steamClient)) {
                     console.error('Error: Steam credentials required for unmasked URLs');
-                    console.log('Use --enable-steam --steam-username <username> --steam-password <password>');
+                    console.log('Use --enable-steam with --steam-username and --steam-password (plus --steam-shared-secret');
+                    console.log('for accounts with the Steam Mobile Authenticator), or --steam-refresh-token.');
+                    console.log('Each option can also come from its STEAM_* environment variable.');
                     process.exit(1);
                 }
 
-                if (options.parent?.verbose) {
+                if (program.opts().verbose) {
                     console.log('Initializing Steam client...');
                 }
 
                 await cs2.initializeSteamClient();
 
-                if (options.parent?.verbose) {
+                if (program.opts().verbose) {
                     console.log('Fetching item data from Steam...');
                 }
 
@@ -123,7 +142,7 @@ program
             }
 
         } catch (error) {
-            handleError(error, options.parent?.verbose);
+            handleError(error, program.opts().verbose);
         }
     });
 
@@ -145,9 +164,9 @@ program
     .option('-o, --output <file>', 'output URL to file instead of console')
     .action(async (options) => {
         try {
-            const config = loadConfig(options.parent?.config, {
-                validateInput: !options.parent?.noValidate,
-                enableLogging: options.parent?.verbose
+            const config = loadConfig(program.opts().config, {
+                validateInput: program.opts().validate !== false,
+                enableLogging: program.opts().verbose
             });
 
             const cs2 = new CS2Inspect(config);
@@ -155,7 +174,7 @@ program
 
             if (options.input) {
                 // Load from file
-                if (options.parent?.verbose) {
+                if (program.opts().verbose) {
                     console.log(`Loading item data from ${options.input}...`);
                 }
                 const data = readFileSync(options.input, 'utf8');
@@ -176,7 +195,7 @@ program
                 item = buildItemFromOptions(options);
             }
 
-            if (options.parent?.verbose) {
+            if (program.opts().verbose) {
                 console.log('Creating inspect URL...');
                 console.log('Item data:', JSON.stringify(item, (_key, value) =>
                     typeof value === 'bigint' ? value.toString() : value, 2));
@@ -192,7 +211,7 @@ program
             }
 
         } catch (error) {
-            handleError(error, options.parent?.verbose);
+            handleError(error, program.opts().verbose);
         }
     });
 
@@ -202,11 +221,11 @@ program
 program
     .command('validate <url>')
     .description('validate an inspect URL format and content')
-    .action(async (url: string, options) => {
+    .action(async (url: string) => {
         try {
-            const config = loadConfig(options.parent?.config, {
+            const config = loadConfig(program.opts().config, {
                 validateInput: true,
-                enableLogging: options.parent?.verbose
+                enableLogging: program.opts().verbose
             });
 
             const cs2 = new CS2Inspect(config);
@@ -255,7 +274,7 @@ program
             }
 
         } catch (error) {
-            handleError(error, options.parent?.verbose);
+            handleError(error, program.opts().verbose);
         }
     });
 
@@ -265,11 +284,11 @@ program
 program
     .command('info <url>')
     .description('display basic information about an inspect URL')
-    .action(async (url: string, options) => {
+    .action(async (url: string) => {
         try {
-            const config = loadConfig(options.parent?.config, {
+            const config = loadConfig(program.opts().config, {
                 validateInput: false, // Don't validate for info command
-                enableLogging: options.parent?.verbose
+                enableLogging: program.opts().verbose
             });
 
             const cs2 = new CS2Inspect(config);
@@ -301,7 +320,7 @@ program
             }
 
         } catch (error) {
-            handleError(error, options.parent?.verbose);
+            handleError(error, program.opts().verbose);
         }
     });
 
@@ -311,16 +330,12 @@ program
 program
     .command('steam-status')
     .description('display Steam client status and configuration')
-    .action(async (options) => {
+    .action(async () => {
         try {
-            const config = loadConfig(options.parent?.config, {
+            const config = loadConfig(program.opts().config, {
                 validateInput: false,
-                enableLogging: options.parent?.verbose,
-                steamClient: {
-                    enabled: options.parent?.enableSteam || false,
-                    username: options.parent?.steamUsername,
-                    password: options.parent?.steamPassword
-                }
+                enableLogging: program.opts().verbose,
+                steamClient: steamConfigFromOptions(program.opts())
             });
 
             const cs2 = new CS2Inspect(config);
@@ -336,6 +351,9 @@ program
                 console.log('\nConfiguration:');
                 console.log(`  Username: ${config.steamClient.username ? '✅ Set' : '❌ Not set'}`);
                 console.log(`  Password: ${config.steamClient.password ? '✅ Set' : '❌ Not set'}`);
+                console.log(`  Steam Guard secret: ${config.steamClient.sharedSecret || config.steamClient.maFile ? '✅ Set' : '❌ Not set'}`);
+                console.log(`  Refresh token: ${config.steamClient.refreshToken ? '✅ Set' : '❌ Not set'}`);
+                console.log(`  Token store: ${config.steamClient.tokenStore ? '✅ Set' : '❌ Not set'}`);
                 console.log(`  Rate Limit: ${config.steamClient.rateLimitDelay || 1500}ms`);
                 console.log(`  Max Queue Size: ${config.steamClient.maxQueueSize || 100}`);
                 console.log(`  Request Timeout: ${config.steamClient.requestTimeout || 10000}ms`);
@@ -344,7 +362,7 @@ program
             }
 
         } catch (error) {
-            handleError(error, options.parent?.verbose);
+            handleError(error, program.opts().verbose);
         }
     });
 
@@ -354,6 +372,10 @@ function collect(value: string, previous: string[]): string[] {
     return previous.concat([value]);
 }
 
+function definedOnly<T extends object>(value: T | undefined): Partial<T> {
+    return Object.fromEntries(Object.entries(value || {}).filter(([, v]) => v !== undefined)) as Partial<T>;
+}
+
 function loadConfig(configFile?: string, defaults: Partial<CS2InspectConfig> = {}): CS2InspectConfig {
     let config: Partial<CS2InspectConfig> = defaults;
 
@@ -361,6 +383,10 @@ function loadConfig(configFile?: string, defaults: Partial<CS2InspectConfig> = {
         try {
             const fileConfig = JSON.parse(readFileSync(configFile, 'utf8'));
             config = { ...defaults, ...fileConfig };
+            if (defaults.steamClient || fileConfig.steamClient) {
+                // Flags and STEAM_* variables override the file, key by key
+                config.steamClient = { ...fileConfig.steamClient, ...definedOnly(defaults.steamClient) };
+            }
         } catch (error) {
             console.error(`Error loading config file: ${(error as Error).message}`);
             process.exit(1);

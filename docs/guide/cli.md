@@ -57,7 +57,24 @@ cs2inspect info "$INSPECT_URL"
 cs2inspect validate "$INSPECT_URL"
 ```
 
-Embedded links decode offline. For legacy S/M links, `decode --help` lists the Steam options. Steam credentials passed as command-line arguments may appear in shell history and process listings; applications should prefer the [programmatic integration](./steam.md).
+Embedded links decode offline. Legacy S/M links need Steam: pass `--enable-steam` and credentials. Each credential can also come from an environment variable, which keeps it out of shell history and process listings:
+
+| Option | Environment variable |
+| --- | --- |
+| `--steam-username` | `STEAM_ACCOUNT_NAME` or `STEAM_USERNAME` |
+| `--steam-password` | `STEAM_PASSWORD` |
+| `--steam-shared-secret` | `STEAM_SHARED_SECRET` (Steam Mobile Authenticator) |
+| `--steam-mafile` | `STEAM_MAFILE` |
+| `--steam-refresh-token` | `STEAM_REFRESH_TOKEN` |
+| `--steam-token-store` | `STEAM_TOKEN_STORE` |
+
+```sh
+export STEAM_REFRESH_TOKEN=...   # or STEAM_ACCOUNT_NAME + STEAM_PASSWORD + STEAM_SHARED_SECRET
+cs2inspect --enable-steam decode "$INSPECT_URL"
+cs2inspect --enable-steam steam-status
+```
+
+These are global options, so they go before the command. `cs2inspect --help` lists all of them. See [Steam integration](./steam.md#steam-login-steam-guard) for what each one does.
 
 ## Discover options
 

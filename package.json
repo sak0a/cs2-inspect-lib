@@ -58,7 +58,7 @@
   },
   "dependencies": {
     "commander": "^15.0.0",
-    "node-cs2": "^2.7.2",
+    "node-cs2": "^2.8.0",
     "steam-user": "^5.3.0"
   },
   "overrides": {

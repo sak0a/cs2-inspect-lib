@@ -236,11 +236,38 @@ export interface ValidationResult {
 /**
  * Steam client configuration options
  */
+/**
+ * Persists Steam refresh tokens between logins (for example in Redis or a database).
+ * Keys are lower-cased account names, or "default".
+ */
+export interface SteamTokenStore {
+    get(key: string): string | null | undefined | Promise<string | null | undefined>;
+    set(key: string, token: string): void | Promise<void>;
+    delete?(key: string): void | Promise<void>;
+}
+
 export interface SteamClientConfig {
-    /** Steam username for authentication */
+    /** Steam account name for authentication */
     username?: string;
     /** Steam password for authentication */
     password?: string;
+    /**
+     * Steam Mobile Authenticator shared secret (base64). Steam Guard codes are generated
+     * from it automatically, so accounts with the mobile authenticator log in unattended.
+     */
+    sharedSecret?: string;
+    /** Path to an unencrypted Steam Desktop Authenticator .maFile (alternative to sharedSecret) */
+    maFile?: string;
+    /** Steam refresh token. Logs in without password or Steam Guard; tried before the password */
+    refreshToken?: string;
+    /**
+     * Where refresh tokens are saved and reused: a directory path or a custom store.
+     * After the first password login, later logins need no password or Steam Guard code.
+     * Keep a token directory out of version control. Empty disables (default)
+     */
+    tokenStore?: string | SteamTokenStore;
+    /** Timeout per Steam login attempt in milliseconds (default: 30000) */
+    loginTimeout?: number;
     /** Steam API key (optional, for enhanced functionality) */
     apiKey?: string;
     /** Rate limiting delay between requests in milliseconds (default: 1500) */
@@ -279,6 +306,11 @@ export interface CS2InspectConfig {
 export const DEFAULT_STEAM_CONFIG: Required<SteamClientConfig> = {
     username: '',
     password: '',
+    sharedSecret: '',
+    maFile: '',
+    refreshToken: '',
+    tokenStore: '',
+    loginTimeout: 30000,
     apiKey: '',
     rateLimitDelay: 1500,
     maxQueueSize: 100,
@@ -287,6 +319,15 @@ export const DEFAULT_STEAM_CONFIG: Required<SteamClientConfig> = {
     enabled: false,
     enableLogging: false
 };
+
+/**
+ * Whether a Steam client config has enough credentials to attempt a login:
+ * a refresh token, or a username with a password or a token store holding a saved token.
+ */
+export function hasSteamCredentials(config: SteamClientConfig = {}): boolean {
+    return Boolean(config.refreshToken) ||
+        (Boolean(config.username) && (Boolean(config.password) || Boolean(config.tokenStore)));
+}
 
 /**
  * Default configuration

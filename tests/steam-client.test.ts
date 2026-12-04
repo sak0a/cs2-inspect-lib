@@ -7,7 +7,8 @@ import { SteamClientManager } from '../src/steam-client-manager';
 import {
     SteamClientStatus,
     SteamClientConfig,
-    AnalyzedInspectURL
+    AnalyzedInspectURL,
+    hasSteamCredentials
 } from '../src/types';
 import {
     SteamAuthenticationError,
@@ -43,8 +44,26 @@ jest.mock('steam-user', () => {
     return jest.fn().mockImplementation(() => mockSteamUser);
 });
 
+// Invoke the handler the client registered for an event on a mock emitter
+function mockFire(emitter: { on: jest.Mock }, event: string, ...args: unknown[]): void {
+    for (const [name, handler] of emitter.on.mock.calls) {
+        if (name === event) handler(...args);
+    }
+}
+
+// Default node-cs2 login(): logs in and lets the GC session come up
+const mockLoginSuccess = async (..._args: unknown[]) => {
+    mockSteamUser.steamID = '76561198000000000';
+    mockFire(mockSteamUser, 'loggedOn');
+    mockFire(mockGlobalOffensive, 'connectedToGC');
+    return { steamID: '76561198000000000', method: 'password', tokenSaved: false, warnings: [] };
+};
+const mockLogin = jest.fn<Promise<unknown>, unknown[]>(mockLoginSuccess);
+
 jest.mock('node-cs2', () => {
-    return jest.fn().mockImplementation(() => mockGlobalOffensive);
+    const NodeCS2 = jest.fn().mockImplementation(() => mockGlobalOffensive);
+    (NodeCS2 as any).login = (...args: unknown[]) => mockLogin(...args);
+    return NodeCS2;
 });
 
 describe('SteamClient', () => {
@@ -61,6 +80,8 @@ describe('SteamClient', () => {
         mockSteamUser.logOn.mockClear();
         mockSteamUser.logOff.mockClear();
         mockGlobalOffensive.inspectItem.mockClear();
+        mockLogin.mockReset();
+        mockLogin.mockImplementation(mockLoginSuccess);
     });
 
     describe('getInstance', () => {
@@ -113,44 +134,120 @@ describe('SteamClient', () => {
             await expect(client.connect()).resolves.toBeUndefined();
         });
 
-        it('should handle connection timeout', async () => {
+        it('should log in through node-cs2 login() with only the configured credentials', async () => {
             const client = SteamClient.getInstance({
                 username: 'testuser',
-                password: 'testpass'
+                password: 'testpass',
+                sharedSecret: 'c2VjcmV0',
+                loginTimeout: 5000
             });
 
-            // Mock logOn to simulate timeout by not calling any event handlers
-            mockSteamUser.logOn.mockImplementation(() => {
-                // Simulate timeout by triggering it after a short delay
-                setTimeout(() => {
-                    // Find the error handler and call it with timeout
-                    const errorHandler = mockSteamUser.on.mock.calls.find(call => call[0] === 'error')?.[1];
-                    if (errorHandler) {
-                        errorHandler(new Error('Connection timeout'));
-                    }
-                }, 10);
+            await expect(client.connect()).resolves.toBeUndefined();
+
+            expect(client.isReady()).toBe(true);
+            expect(mockSteamUser.logOn).not.toHaveBeenCalled();
+            expect(mockLogin).toHaveBeenCalledTimes(1);
+            expect(mockLogin).toHaveBeenCalledWith(mockSteamUser, {
+                env: false,
+                accountName: 'testuser',
+                password: 'testpass',
+                sharedSecret: 'c2VjcmV0',
+                maFile: undefined,
+                refreshToken: undefined,
+                tokenStore: false,
+                timeout: 5000
+            });
+            expect(mockSteamUser.gamesPlayed).toHaveBeenCalledWith([730]);
+        });
+
+        it('should connect with only a refresh token', async () => {
+            const client = SteamClient.getInstance({ refreshToken: 'token' });
+
+            await client.connect();
+
+            expect(client.isReady()).toBe(true);
+            expect(mockLogin.mock.calls[0][1]).toMatchObject({
+                accountName: undefined,
+                password: undefined,
+                refreshToken: 'token'
+            });
+        });
+
+        it('should pass a token store and maFile through', async () => {
+            const client = SteamClient.getInstance({
+                username: 'testuser',
+                tokenStore: '.steam-tokens',
+                maFile: '/path/bot.maFile'
             });
 
-            await expect(client.connect()).rejects.toThrow();
+            await client.connect();
+
+            expect(mockLogin.mock.calls[0][1]).toMatchObject({
+                accountName: 'testuser',
+                tokenStore: '.steam-tokens',
+                maFile: '/path/bot.maFile'
+            });
+        });
+
+        it('should wait for the Game Coordinator after login', async () => {
+            const client = SteamClient.getInstance({ username: 'testuser', password: 'testpass' });
+            mockLogin.mockImplementation(async () => {
+                mockSteamUser.steamID = '76561198000000000';
+                mockFire(mockSteamUser, 'loggedOn');
+                setTimeout(() => mockFire(mockGlobalOffensive, 'connectedToGC'), 10);
+                return { steamID: '76561198000000000', method: 'refreshToken', tokenSaved: true, warnings: [] };
+            });
+
+            await expect(client.connect()).resolves.toBeUndefined();
+            expect(client.isReady()).toBe(true);
+        });
+
+        it('should handle connection timeout', async () => {
+            const client = SteamClient.getInstance({ username: 'testuser', password: 'testpass' });
+            mockLogin.mockRejectedValueOnce(
+                Object.assign(new Error('Steam login timed out after 30000 ms'), { code: 'TIMEOUT', retryable: true })
+            );
+
+            await expect(client.connect()).rejects.toThrow('timed out');
+            expect(client.getStatus()).toBe(SteamClientStatus.ERROR);
         });
 
         it('should handle Steam login errors', async () => {
-            const client = SteamClient.getInstance({
-                username: 'testuser',
-                password: 'testpass'
+            const client = SteamClient.getInstance({ username: 'testuser', password: 'testpass' });
+            mockLogin.mockRejectedValueOnce(
+                Object.assign(new Error('Login failed'), { code: 'INVALID_CREDENTIALS', eresult: 5, retryable: false })
+            );
+
+            const error = await client.connect().catch(err => err);
+
+            expect(error).toBeInstanceOf(SteamAuthenticationError);
+            expect(error.message).toBe('Login failed');
+            expect(error.context).toEqual({ code: 'INVALID_CREDENTIALS', eresult: 5, retryable: false });
+            expect(client.getStatus()).toBe(SteamClientStatus.ERROR);
+        });
+
+        it('should not throw from Steam errors during login when nobody listens', async () => {
+            const client = SteamClient.getInstance({ username: 'testuser', password: 'testpass' });
+            mockLogin.mockImplementation(async () => {
+                // steam-user emits 'error' while node-cs2's login() is waiting
+                expect(() => mockFire(mockSteamUser, 'error', new Error('InvalidPassword'))).not.toThrow();
+                throw Object.assign(new Error('Wrong account name or password'), { code: 'INVALID_CREDENTIALS', eresult: 5 });
             });
 
-            // Mock error during login
-            mockSteamUser.logOn.mockImplementation(() => {
-                setTimeout(() => {
-                    const errorHandler = mockSteamUser.on.mock.calls.find(call => call[0] === 'error')?.[1];
-                    if (errorHandler) {
-                        errorHandler(new Error('Login failed'));
-                    }
-                }, 100);
-            });
+            await expect(client.connect()).rejects.toThrow(SteamAuthenticationError);
+        });
 
-            await expect(client.connect()).rejects.toThrow('Login failed');
+        it('should require node-cs2 with login()', async () => {
+            const client = SteamClient.getInstance({ username: 'testuser', password: 'testpass' });
+            await (client as any).loadSteamDependencies();
+            const NodeCS2 = (await import('node-cs2')).default as any;
+            const login = NodeCS2.login;
+            delete NodeCS2.login;
+            try {
+                await expect(client.connect()).rejects.toThrow('node-cs2 2.8.0 or newer');
+            } finally {
+                NodeCS2.login = login;
+            }
         });
 
         it('should handle already logged in state', async () => {
@@ -913,6 +1010,20 @@ describe('SteamClientManager', () => {
             expect(partialManager.isUnmaskedUrlSupportEnabled()).toBe(false);
         });
 
+        it('should return true with only a refresh token', () => {
+            const tokenManager = new SteamClientManager({ enabled: true, refreshToken: 'token' });
+            expect(tokenManager.isUnmaskedUrlSupportEnabled()).toBe(true);
+        });
+
+        it('should return true with a username and token store', () => {
+            const storeManager = new SteamClientManager({
+                enabled: true,
+                username: 'testuser',
+                tokenStore: '.steam-tokens'
+            });
+            expect(storeManager.isUnmaskedUrlSupportEnabled()).toBe(true);
+        });
+
         it('should return false when disabled but has credentials', () => {
             const disabledManager = new SteamClientManager({
                 enabled: false,
@@ -929,6 +1040,21 @@ describe('SteamClientManager', () => {
             expect(config).not.toHaveProperty('username');
             expect(config).not.toHaveProperty('password');
             expect(config).not.toHaveProperty('apiKey');
+        });
+
+        it('should omit Steam Guard secrets and refresh tokens', () => {
+            const secretManager = new SteamClientManager({
+                enabled: true,
+                username: 'testuser',
+                sharedSecret: 'c2VjcmV0',
+                maFile: '/path/bot.maFile',
+                refreshToken: 'token',
+                tokenStore: '.steam-tokens'
+            });
+            const config = secretManager.getConfigInfo();
+            for (const key of ['username', 'sharedSecret', 'maFile', 'refreshToken', 'tokenStore']) {
+                expect(config).not.toHaveProperty(key);
+            }
         });
 
         it('should include non-sensitive configuration', () => {
@@ -1094,5 +1220,21 @@ describe('Steam Client Integration', () => {
         expect(() => manager.updateConfig(newConfig)).not.toThrow();
         // Client updateConfig might not exist in the current implementation
         expect(client).toBeDefined();
+    });
+});
+
+describe('hasSteamCredentials', () => {
+    it.each([
+        [{}, false],
+        [{ username: 'user' }, false],
+        [{ password: 'pass' }, false],
+        [{ username: '', password: '' }, false],
+        [{ sharedSecret: 'c2VjcmV0' }, false],
+        [{ username: 'user', password: 'pass' }, true],
+        [{ refreshToken: 'token' }, true],
+        [{ username: 'user', tokenStore: '.steam-tokens' }, true],
+        [{ username: 'user', tokenStore: { get: () => null, set: () => undefined } }, true]
+    ] as Array<[SteamClientConfig, boolean]>)('%j -> %s', (config, expected) => {
+        expect(hasSteamCredentials(config)).toBe(expected);
     });
 });

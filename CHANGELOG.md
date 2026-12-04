@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Steam login now goes through node-cs2's `NodeCS2.login()`, so Steam Guard works without a terminal prompt. New `steamClient` options: `sharedSecret` and `maFile` generate Steam Mobile Authenticator codes automatically, `refreshToken` logs in without a password, `tokenStore` saves refresh tokens and reuses them on later starts, and `loginTimeout` bounds each login attempt. A refresh token alone, or a username with a token store, now counts as configured credentials.
+- `SteamAuthenticationError.context` includes node-cs2's error `code`, the Steam `eresult` and `retryable`.
+- CLI global options `--steam-shared-secret`, `--steam-mafile`, `--steam-refresh-token` and `--steam-token-store`. Every Steam credential option falls back to its `STEAM_*` environment variable (`STEAM_ACCOUNT_NAME`/`STEAM_USERNAME`, `STEAM_PASSWORD`, `STEAM_SHARED_SECRET`, `STEAM_MAFILE`, `STEAM_REFRESH_TOKEN`, `STEAM_TOKEN_STORE`).
+- `hasSteamCredentials(config)` helper.
+
+### Changed
+- Minimum node-cs2 dependency is 2.8.0.
+- `getConfigInfo()` also omits `sharedSecret`, `maFile`, `refreshToken` and `tokenStore`.
+- A Steam client error during login no longer throws from steam-user's event emitter when nothing listens to the client's `error` event; the login rejects with `SteamAuthenticationError` instead.
+
+### Fixed
+- CLI global options (`--enable-steam`, the Steam credentials, `--verbose`, `--no-validate`, timeouts and others) were ignored by every command because they were read from the subcommand instead of the program. They now take effect.
+- A `steamClient` block in a `--config` file is merged with the Steam flags and `STEAM_*` variables; flags and variables win key by key.
+
 ## v5.1.2 - December data and protocol refresh
 
 Release date: 2026-12-04

@@ -186,7 +186,7 @@ export class CS2Inspect {
                         steamClientStatus: status,
                         suggestion: 'Call cs2.initializeSteamClient() first. Ensure Steam client is configured with valid credentials in the CS2Inspect constructor.',
                         steps: [
-                            '1. Configure Steam client: new CS2Inspect({ steamClient: { enabled: true, username: "...", password: "..." } })',
+                            '1. Configure Steam client: new CS2Inspect({ steamClient: { enabled: true, username: "...", password: "...", sharedSecret: "..." } }) (or refreshToken: "...")',
                             '2. Initialize: await cs2.initializeSteamClient()',
                             '3. Wait for ready: cs2.isSteamClientReady() should return true',
                             '4. Then call: await cs2.inspectItem(url)'
@@ -402,7 +402,7 @@ export async function inspectItem(
                             originalError: error,
                             suggestion: 'Ensure Steam client is properly configured with valid credentials.',
                             steps: [
-                                '1. Verify credentials in config: { steamClient: { enabled: true, username: "...", password: "..." } }',
+                                '1. Verify credentials in config: { steamClient: { enabled: true, username: "...", password: "...", sharedSecret: "..." } } (or refreshToken: "...")',
                                 '2. Check network connection and Steam service status',
                                 '3. For explicit error handling, use: inspectItem(url, { steamClient: manager })'
                             ],
