@@ -1,3 +1,7 @@
+---
+description: Build CS2 items with stickers, charms and names, validate them and encode them into inspect URLs.
+---
+
 # Creating items
 
 An item needs four values: `defindex`, `paintindex`, `paintseed` and `paintwear`. Numeric indices work alongside the exported `WeaponType` and `WeaponPaint` enums.

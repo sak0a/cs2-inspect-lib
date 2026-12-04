@@ -1,148 +1,178 @@
-# Local tools, batches, and editing
+---
+description: Browser-safe /core entry, batch inspection, wire and game-data validation, item comparison and lossless editing.
+---
 
-These APIs are additive in 5.1. Existing root imports, `CS2Inspect`, analyzers, codecs,
-CLI commands, and authenticated configuration remain available.
+# Batches, validation & editing
 
-## Browser entry and authenticated entry
+These APIs were added in 5.1. Everything from earlier versions — root imports, `CS2Inspect`, analyzers, codecs, CLI commands and Steam configuration — still works unchanged.
+
+All of them import from `cs2-inspect-lib/core`.
+
+| Task | Function |
+| --- | --- |
+| Inspect many links at once | `inspectBatch` |
+| Check a link and explain problems | `diagnoseInspectLink` |
+| Check an item can be encoded | `validateWireItem` |
+| Check an item exists in the game catalog | `validateItemData` |
+| List differences between two items | `compareItems` |
+| Edit a link without losing unknown data | `decodeInspectDocument` |
+
+## Entry points
 
 ```ts
-import { createInspectUrl, decodeMaskedUrl, diagnoseInspectLink } from 'cs2-inspect-lib/core';
-import { CS2Inspect, SteamClientManager } from 'cs2-inspect-lib/steam';
+// Browser-safe: no Steam, no Node built-ins
+import { createInspectUrl, decodeMaskedUrl, diagnoseInspectLink } from 'cs2-inspect-lib/core'
+
+// Authenticated Steam APIs (also available from the root import)
+import { CS2Inspect, SteamClientManager } from 'cs2-inspect-lib/steam'
 ```
 
-`/core` has no `node-cs2`, `steam-user`, Node built-in, or Buffer runtime dependency.
-It uses browser `TextEncoder`, `TextDecoder`, typed arrays, and BigInt. Root imports
-retain authenticated functionality; use `/core` explicitly in a browser bundle.
-`/steam` re-exports the existing root API. CommonJS and ESM consumers can use the
-package exports; historical `dist/*` imports remain supported.
+- `/core` has no runtime dependency on `node-cs2`, `steam-user`, Node built-ins or `Buffer`. It only needs `TextEncoder`, `TextDecoder`, typed arrays and `BigInt`.
+- The root import (`cs2-inspect-lib`) still includes everything. Use `/core` explicitly in browser bundles.
+- `/steam` re-exports the root API.
+- CommonJS and ESM both work through package exports. Historical `cs2-inspect-lib/dist/*` imports remain supported.
 
 ## Batch inspection
 
 ```ts
-import { inspectBatch } from 'cs2-inspect-lib/core';
-const controller = new AbortController();
+import { inspectBatch } from 'cs2-inspect-lib/core'
+
+const links = [embeddedLink, legacyLink, embeddedLink]
+const controller = new AbortController()
+
 const results = await inspectBatch(links, {
-  steamClient: existingManager, // existing SteamClientManager, already initialized
-  signal: controller.signal,
-  concurrency: 4,
+  steamClient: manager,      // optional: an initialized SteamClientManager
+  signal: controller.signal, // optional: cancel the batch
+  concurrency: 4,            // default 4, allowed 1–100
   onProgress: ({ completed, total, result }) => console.log(completed, total, result.status)
-});
+})
+
 for (const result of results) {
-  if (result.status === 'success') console.log(result.item);
-  else console.error(result.index, result.error);
+  if (result.status === 'success') console.log(result.item)
+  else console.error(result.index, result.error)
 }
 ```
 
-`CS2Inspect.inspectBatch(links, options)` supplies its own manager and configuration.
-Embedded data decodes locally. Legacy S/M links use the existing manager queue and
-rate limiting. Inputs retain their original order in the result array, including
-duplicates. Progress fires once per input in completion order. Duplicate canonical
-requests share a lookup within one batch, including failures; there is no persistent
-cache. Duplicate successes share the same item object, so clone before modifying it.
-The default concurrency is 4, allowed range 1–100. Progress callbacks should not
-throw; a thrown exception rejects the batch promise.
+With a `CS2Inspect` instance, call `cs2.inspectBatch(links, options)`; it supplies its own manager and configuration.
 
-Malformed links and missing Steam prerequisites become per-item errors. Batch errors
-have codes `CANCELLED`, `STEAM_REQUIRED`, or `INSPECTION_FAILED`; existing parser and
-Steam errors retain their original class and code. Cancellation settles waiting batch
-results, removes unsent requests from the manager queue, and prevents further batch
-scheduling. A sent Steam read is not recalled: it retains its internal queue slot
-until response or timeout. Neither cancellation nor a partial failure disconnects a
-shared manager, and the batch API never retries operations. A custom structural
-resolver may continue work in the background if it ignores `signal`.
+**How results behave**
 
-## Wire validation and game data
+- Embedded links decode locally. Legacy S/M links go through the manager's existing queue and rate limit.
+- Results keep the input order, including duplicates. `onProgress` fires once per input, in completion order.
+- Duplicate links share one lookup within a batch (including failures). Duplicate successes share the **same item object** — clone before modifying. There is no cache between batches.
+- The batch never retries.
+
+**Errors**
+
+- Malformed links and missing Steam prerequisites become per-item errors, not a rejected promise.
+- Batch errors use the codes `CANCELLED`, `STEAM_REQUIRED` and `INSPECTION_FAILED`. Parser and Steam errors keep their original class and code.
+- A throwing `onProgress` callback rejects the whole batch.
+
+**Cancellation**
+
+- Aborting settles waiting results, removes unsent requests from the manager queue and stops scheduling.
+- A Steam request that was already sent is not recalled; it holds its queue slot until it responds or times out.
+- Neither cancellation nor partial failure disconnects a shared manager.
+- A custom structural resolver that ignores `signal` may keep working in the background.
+
+## Validation
+
+There are two independent checks:
 
 ```ts
-import { validateWireItem, validateItemData, ITEM_DATA_VERSION } from 'cs2-inspect-lib/core';
-const wire = validateWireItem(item);
-const game = validateItemData(item, { mode: 'permissive' });
-console.log(ITEM_DATA_VERSION, game.valid, game.diagnostics);
+import { validateWireItem, validateItemData, ITEM_DATA_VERSION } from 'cs2-inspect-lib/core'
+
+const wire = validateWireItem(item)                            // can it be encoded?
+const game = validateItemData(item, { mode: 'permissive' })    // does it match the game catalog?
+
+console.log(ITEM_DATA_VERSION, wire.valid, game.valid, game.diagnostics)
 ```
 
-Wire validation reports invalid field paths and checks whether the existing encoder can represent the item, including
-uint32/uint64 and finite float32 boundaries. Wire strings and the complete encoded message have a 10 MiB resource limit; the legacy cosmetic name limit is not applied by this check. It does not assert that an item exists
-in the game. `validateItemData` checks weapon/paint pairs and wear ranges against the
-versioned ByMykel/CSGO-API snapshot also used by the weapon enums. The snapshot is
-bundled offline and identified by its exact upstream commit. `npm run check:weapon-data`
-verifies generated validation data and enums together.
+Each diagnostic has `code`, `path`, `message` and `severity`.
 
-Each diagnostic includes `code`, `path`, `message`, and `severity`. Strict mode rejects
-unknown weapons, paints, and wear ranges. Explicit `mode: 'permissive'` turns unknown
-catalog entries into warnings, allowing new items to remain usable. Known incompatible
-weapon/paint combinations, invalid wire values, and out-of-range wear still fail.
-Wear endpoints are compared in float32 space. Paint zero is treated as vanilla with
-wear range [0,1]. This is snapshot validation, not evidence of Steam accepting an item.
-Legacy `Validator` behavior is unchanged; use the new functions for separated checks.
+### `validateWireItem` — can it be encoded?
 
-## Semantic comparison
+- Reports invalid field paths and checks uint32/uint64 and finite float32 bounds.
+- Strings and the full encoded message are limited to 10 MiB. The legacy 100-byte name limit is **not** applied here.
+- Does not check that the item exists in the game.
+
+### `validateItemData` — does it match the game catalog?
+
+- Checks weapon/paint pairs and wear ranges against the bundled [ByMykel/CSGO-API](https://github.com/ByMykel/CSGO-API) snapshot used by the weapon enums. `ITEM_DATA_VERSION` is that snapshot's upstream commit.
+- `mode: 'strict'` (default) rejects unknown weapons, paints and wear ranges. `mode: 'permissive'` turns unknown catalog entries into warnings, so new game content stays usable.
+- Known incompatible weapon/paint pairs, invalid wire values and out-of-range wear fail in both modes.
+- Wear endpoints are compared as float32. Paint `0` is vanilla with wear range `[0, 1]`.
+- This is snapshot validation; it does not prove Steam would accept the item.
+
+The legacy `Validator` / `validateItem` behavior is unchanged.
+
+## Comparing items
 
 ```ts
-import { compareItems } from 'cs2-inspect-lib/core';
-const changes = compareItems(before, after);
+import { compareItems } from 'cs2-inspect-lib/core'
+
+const changes = compareItems(before, after)
 // [{ path: 'stickers.0.rotation', before: 0, after: 90,
 //    beforePresent: true, afterPresent: true }]
 ```
 
-Comparison covers item properties, repeated names, stickers, keychains, variations,
-transforms, and opaque byte arrays. Float fields compare their float32 representation;
-there is no arbitrary epsilon. Array order matters, including repeated custom names.
-Missing properties, explicitly present `undefined`, zero, negative zero, empty strings,
-and empty arrays remain distinct. Exact safe integer item IDs compare equal to the
-same bigint. Comparison operates on the supplied model; legacy decoders insert defaults
-for some absent required fields, so use wire documents when original field presence
-matters. `customname` and `customnames` are compared as provided, not silently reconciled.
+- Covers item fields, repeated names, stickers, keychains, variations, transforms and byte arrays.
+- Floats compare by float32 value — no arbitrary epsilon.
+- Array order matters, including custom names.
+- Missing, explicit `undefined`, `0`, `-0`, `''` and `[]` are all distinct. A safe-integer `itemid` equals the same `bigint`.
+- `customname` and `customnames` are compared as given, not reconciled.
+- Legacy decoders fill defaults for some absent required fields. When original field presence matters, compare items from `InspectDocument` instead.
 
 ## Lossless editing
 
 ```ts
-import { decodeInspectDocument } from 'cs2-inspect-lib/core';
-const document = decodeInspectDocument(embeddedLink);
+import { decodeInspectDocument } from 'cs2-inspect-lib/core'
+
+const document = decodeInspectDocument(embeddedLink)
 const edited = document
   .edit({ paintseed: 42, customnames: ['First', 'Second'] })
-  .editAttachment('stickers', 0, { rotation: 90, offset_x: 0 });
-const newLink = edited.toUrl();
+  .editAttachment('stickers', 0, { rotation: 90, offset_x: 0 })
+
+const newLink = edited.toUrl()
 ```
 
-`InspectDocument` accepts raw item protobuf bytes in its constructor. It copies input
-bytes; `toProtobuf()` returns a copy. `item` returns a fresh decoded model.
-`decodeInspectDocument` requires embedded framing and verifies its checksum for both
-zero and nonzero masks. Unlike legacy decoding, it never falls back to an unframed or
-unchecked interpretation. `ProtobufReader.decodeItemData` exposes raw protobuf decoding.
+`decodeInspectDocument` requires embedded framing and verifies the checksum for zero and nonzero masks. Unlike the legacy decoder, it never falls back to unframed or unchecked input. `new InspectDocument(bytes)` accepts raw item protobuf bytes; `ProtobufReader.decodeItemData` exposes raw decoding.
 
-Preservation guarantees:
+**What is preserved**
 
-- A document with no edits returns identical raw protobuf bytes, including field order,
-  duplicate occurrences, and noncanonical but accepted varints.
-- Editing a known property removes every occurrence of that field and appends the new
-  encoding. Every other raw field segment retains its original bytes and relative order.
-- `blobdata` stays opaque. Unedited bytes and unknown top-level fields are preserved.
-- `editAttachment(collection, occurrenceIndex, patch)` edits one existing sticker,
-  keychain, or variation by wire occurrence, preserving all unedited nested segments,
-  including unknown fields. It does not use slot as an identity or reorder attachments.
-- `undefined` removes optional scalar fields; `customnames: []` removes repeated names.
-  `customname` remains a convenience alias unless `customnames` is explicitly supplied.
-  Required model fields cannot be deleted. Attachments cannot be replaced wholesale
-  through `edit`; this prevents accidental loss of their unknown nested data.
-- Documents retain existing decoder resource limits (10 MiB message, 100 UTF-8 bytes per name, 1 KiB per attachment).
-- Supported wire types are varint, fixed64, length-delimited, and fixed32. Deprecated
-  protobuf groups and malformed fields are rejected. Unknown length-delimited bytes
-  are opaque; the editor does not guess whether they contain nested messages.
+- With no edits, `toProtobuf()` returns identical bytes — field order, duplicate fields and noncanonical varints included.
+- Editing a field removes every occurrence of it and appends the new value. All other raw segments keep their bytes and relative order.
+- `blobdata` and unknown top-level fields are kept as opaque bytes.
+- `editAttachment(collection, occurrenceIndex, patch)` edits one sticker, keychain or variation by its position on the wire (not by `slot`), keeping its unknown nested fields.
 
-Edited protobuf output is not promised byte-identical or canonically ordered.
-`toUrl()` regenerates checksum and uses a zero mask; original URL spelling, mask, and
-prefix are not preserved. Only unedited raw protobuf segments have byte preservation.
+**Edit rules**
 
-## Structured diagnostics
+- `undefined` removes an optional scalar field. `customnames: []` removes all names.
+- `customname` is a convenience alias unless `customnames` is also supplied.
+- Required fields cannot be deleted. Attachments cannot be replaced wholesale through `edit`, so their unknown nested data is never lost by accident.
+- Decoder limits still apply: 10 MiB message, 100 UTF-8 bytes per name, 1 KiB per attachment.
+- Supported wire types: varint, fixed64, length-delimited, fixed32. Groups and malformed fields are rejected. Unknown length-delimited data is treated as opaque bytes.
+
+**What is not preserved**
+
+- Edited output is not guaranteed byte-identical or canonically ordered.
+- `toUrl()` always uses a zero mask and a fresh checksum. The original URL spelling, mask and prefix are lost.
+- The constructor copies its input, `toProtobuf()` returns a copy, and `item` returns a freshly decoded model.
+
+## Diagnosing a link
 
 ```ts
-const report = diagnoseInspectLink(link, { mode: 'permissive' });
-// type: embedded | inventory | market | invalid
-// requiresSteam, valid, diagnostics, optional item, snapshot
+import { diagnoseInspectLink } from 'cs2-inspect-lib/core'
+
+const report = diagnoseInspectLink(link, { mode: 'permissive' })
+report.type          // 'embedded' | 'inventory' | 'market' | 'invalid'
+report.requiresSteam // true for legacy S/M links
+report.valid
+report.diagnostics   // codes such as URL_PARSE, WIRE_DECODE
+report.item          // present for decodable embedded links
+report.snapshot      // catalog version used for validation
 ```
 
-Diagnostics distinguish URL parsing (`URL_PARSE`), strict embedded decoding
-(`WIRE_DECODE`, including checksum errors), and game-data errors. A valid legacy link
-reports `requiresSteam: true`; this verifies its syntax, not item existence or account
-access. Existing `analyzeInspectUrl`, `analyzeUrl`, and `UrlAnalyzer` APIs retain their
-behavior. No authenticated or inventory-changing operation is performed by diagnostics.
+- Diagnostics separate URL parsing (`URL_PARSE`), strict embedded decoding (`WIRE_DECODE`, including checksum errors) and game-data errors.
+- A valid legacy link only proves its syntax — not that the item exists or the account can access it.
+- Diagnostics never sign in or contact Steam. `analyzeInspectUrl`, `analyzeUrl` and `UrlAnalyzer` behave as before.

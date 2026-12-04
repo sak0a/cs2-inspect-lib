@@ -1,6 +1,12 @@
+---
+description: Resolve legacy inventory and market inspect links through Steam and the CS2 Game Coordinator using node-cs2.
+---
+
 # Steam integration
 
 Only legacy S/M links need Steam. Embedded links decode offline even when no Steam client is configured.
+
+Steam access is handled by [node-cs2](https://github.com/sak0a/node-cs2), a Game Coordinator client maintained alongside this library. You don't need to install it separately; it's a dependency.
 
 ## Connect, inspect, disconnect
 

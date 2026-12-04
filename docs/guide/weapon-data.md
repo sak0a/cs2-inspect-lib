@@ -1,3 +1,7 @@
+---
+description: WeaponType, WeaponPaint and per-weapon WeaponPaints enums, paint lookup helpers, Doppler phases and catalog refresh.
+---
+
 # Weapons and paints
 
 `WeaponType` contains item definition indices (`defindex`). `WeaponPaint` contains paint kit indices (`paintindex`). They are separate identifiers: the same paint kit can be used on several weapons.

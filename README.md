@@ -3,6 +3,7 @@
 [![npm version](https://badge.fury.io/js/cs2-inspect-lib.svg)](https://www.npmjs.com/package/cs2-inspect-lib)
 [![Documentation](https://img.shields.io/badge/docs-VitePress-orange)](https://sak0a.github.io/cs2-inspect-lib/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Sponsor](https://img.shields.io/badge/sponsor-♥-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/sak0a)
 
 Encode and decode Counter-Strike 2 inspect URLs with TypeScript. Read embedded links offline, create previews with skins and stickers, or resolve legacy inventory and market links through Steam.
 
@@ -33,17 +34,25 @@ const decoded = decodeMaskedUrl(url)
 console.log(decoded.paintseed) // 661
 ```
 
-Embedded links do not need Steam credentials. Legacy `S…A…D…` and `M…A…D…` links require an initialized Steam client. See the [Steam guide](https://sak0a.github.io/cs2-inspect-lib/guide/steam.html).
+Embedded links do not need Steam credentials. Legacy `S…A…D…` and `M…A…D…` links require an initialized Steam client — see the [Steam guide](https://sak0a.github.io/cs2-inspect-lib/guide/steam.html).
 
 ## What's included
 
-- Local inspect-link encoding and decoding, including nonzero XOR-mask tokens.
-- Stickers, charms, variations, StatTrak fields and bigint item IDs.
-- September 2026 protocol fields: `customnames`, `pet_food_expiration_date` and `blobdata`. The singular `customname` API remains supported.
-- Validation, typed errors, paint lookup helpers and a CLI.
-- Steam integration through `node-cs2`, with request queuing and timeouts.
+- **Offline encoding and decoding** of inspect links, including nonzero XOR-mask tokens.
+- **Full item data**: stickers, charms, variations, StatTrak, custom names and bigint item IDs.
+- **Current protocol**: September 2026 fields `customnames`, `pet_food_expiration_date` and `blobdata`. The singular `customname` API still works.
+- **Typed weapon and paint enums**, with per-weapon type checking.
+- **Batch inspection, diagnostics, game-data validation, item comparison and lossless editing** (5.1).
+- **Steam integration** through [node-cs2](https://github.com/sak0a/node-cs2), with request queuing and timeouts.
+- **A CLI** for quick encoding and decoding.
 
-For examples and behavior details, see [getting started](https://sak0a.github.io/cs2-inspect-lib/guide/getting-started.html), the [API guide](https://sak0a.github.io/cs2-inspect-lib/api.html) and [protocol compatibility](https://sak0a.github.io/cs2-inspect-lib/guide/protocol.html).
+## Entry points
+
+| Import | Use it for |
+| --- | --- |
+| `cs2-inspect-lib` | Everything (Node.js) |
+| `cs2-inspect-lib/core` | Browser-safe encoding, decoding, validation and editing — no Steam |
+| `cs2-inspect-lib/steam` | Authenticated Steam APIs |
 
 ## CLI
 
@@ -52,35 +61,31 @@ npx cs2inspect encode --weapon AK_47 --paint 44 --seed 661 --float 0.15
 npx cs2inspect --help
 ```
 
-## Development
+## Documentation
 
-```sh
-npm ci
-npm run build
-npm run lint
-npm run check:weapon-data
-npm test -- --runInBand
-npm run docs:dev
-npm run docs:build
-npm run docs:preview
-```
+| Guide | Covers |
+| --- | --- |
+| [Getting started](https://sak0a.github.io/cs2-inspect-lib/guide/getting-started.html) | Install, first link, choosing an entry point |
+| [Inspect links](https://sak0a.github.io/cs2-inspect-lib/guide/inspect-links.html) | Embedded vs. legacy links |
+| [Creating items](https://sak0a.github.io/cs2-inspect-lib/guide/creating-items.html) | Stickers, charms, names, validation |
+| [Weapons & paints](https://sak0a.github.io/cs2-inspect-lib/guide/weapon-data.html) | Enums, lookups, Doppler phases |
+| [Steam integration](https://sak0a.github.io/cs2-inspect-lib/guide/steam.html) | Legacy links, queue, troubleshooting |
+| [Batches, validation & editing](https://sak0a.github.io/cs2-inspect-lib/guide/item-tools.html) | 5.1 tools and the `/core` entry |
+| [API reference](https://sak0a.github.io/cs2-inspect-lib/api.html) | Functions, configuration, errors |
+| [Protocol compatibility](https://sak0a.github.io/cs2-inspect-lib/guide/protocol.html) | Protobuf fields and node-cs2 versions |
 
-Documentation lives in `docs/` as hand-written Markdown. `npm run docs` is an alias for the production site build. GitHub Actions checks the package and builds the site on pull requests; pushes to `master` or `main` deploy `docs/.vitepress/dist` to GitHub Pages at `/cs2-inspect-lib/`.
+**Using an AI assistant?** Point it at [`llms.txt`](https://sak0a.github.io/cs2-inspect-lib/llms.txt) or [`llms-full.txt`](https://sak0a.github.io/cs2-inspect-lib/llms-full.txt) — the complete docs as plain Markdown.
 
-Weapon and paint enums come from pinned ByMykel API data. Run `npm run generate:weapon-paints` to fetch and regenerate both, or add `-- --offline` to use the checked-in snapshot. See the [weapon data guide](https://sak0a.github.io/cs2-inspect-lib/guide/weapon-data.html) for naming, lookup helpers and the corrected default CT/T glove IDs.
+## Related projects
 
-Use npm for the CI lockfile. After dependency changes, also run `bun install --lockfile-only` to update the checked-in Bun lockfile.
+- **[node-cs2](https://github.com/sak0a/node-cs2)** — Node.js client for the CS2 Game Coordinator. This library uses it for Steam lookups and protobuf schemas; use it directly for anything beyond inspection.
 
-TypeScript remains on 6.0.3 because the latest TypeScript ESLint packages and ts-jest do not support TypeScript 7 yet. Other direct dependencies target their latest stable releases. `npm audit` currently reports upstream findings in Steam's `adm-zip` dependency and the stable VitePress development toolchain; see the v5.0.0 changelog notes.
+## Support
 
-Tests run offline and do not verify live Steam authentication or Game Coordinator availability. Contributions should include regression tests for protocol changes and a successful documentation build.
+If this library saves you time, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a). Sponsorships help keep this library and node-cs2 in sync with CS2 updates.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks and data regeneration.
 
 [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/sak0a/cs2-inspect-lib/issues) · [MIT license](LICENSE)
-
-## Browser, batch, validation, and lossless editing (5.1)
-
-Use `cs2-inspect-lib/core` for browser-safe embedded encoding/decoding, batch inspection,
-structured diagnostics, game-aware validation, semantic comparison, and lossless wire
-editing. Use `cs2-inspect-lib/steam` for authenticated APIs; existing root imports remain
-compatible. See [the item-tools guide](https://sak0a.github.io/cs2-inspect-lib/guide/item-tools.html)
-for API examples, snapshot provenance, cancellation semantics, and exact preservation guarantees.
