@@ -4,6 +4,7 @@ import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
 const repo = 'https://github.com/sak0a/cs2-inspect-lib'
 const nodeCs2 = 'https://github.com/sak0a/node-cs2'
 const sponsor = 'https://github.com/sponsors/sak0a'
+const paypal = 'https://www.paypal.com/paypalme/sakoacom'
 
 const heart = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg>'
 
@@ -43,7 +44,8 @@ export default defineConfig({
           { text: 'node-cs2 (GC client)', link: nodeCs2 },
           { text: 'Changelog', link: `${repo}/blob/master/CHANGELOG.md` },
           { text: 'llms.txt (for AI tools)', link: 'https://sak0a.github.io/cs2-inspect-lib/llms.txt' },
-          { text: 'Sponsor', link: sponsor }
+          { text: 'Sponsor on GitHub', link: sponsor },
+          { text: 'Donate via PayPal', link: paypal }
         ]
       }
     ],
@@ -63,7 +65,8 @@ export default defineConfig({
       ] },
       { text: 'Project', items: [
         { text: 'node-cs2', link: nodeCs2 },
-        { text: 'Sponsor ♥', link: sponsor }
+        { text: 'Sponsor ♥', link: sponsor },
+        { text: 'PayPal', link: paypal }
       ] }
     ],
     search: { provider: 'local' },
@@ -74,7 +77,7 @@ export default defineConfig({
     editLink: { pattern: `${repo}/edit/master/docs/:path` },
     outline: [2, 3],
     footer: {
-      message: `Released under the MIT License. Built on <a href="${nodeCs2}">node-cs2</a>. <a href="${sponsor}">Sponsor this project</a>.`,
+      message: `Released under the MIT License. Built on <a href="${nodeCs2}">node-cs2</a>. <a href="${sponsor}">Sponsor</a> or <a href="${paypal}">donate via PayPal</a>.`,
       copyright: 'CS2 Inspect · Community tooling for Counter-Strike 2'
     }
   }

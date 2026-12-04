@@ -4,6 +4,7 @@
 [![Documentation](https://img.shields.io/badge/docs-VitePress-orange)](https://sak0a.github.io/cs2-inspect-lib/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Sponsor](https://img.shields.io/badge/sponsor-♥-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/sak0a)
+[![PayPal](https://img.shields.io/badge/PayPal-donate-0070ba?logo=paypal)](https://www.paypal.com/paypalme/sakoacom)
 
 Encode and decode Counter-Strike 2 inspect URLs with TypeScript. Read embedded links offline, create previews with skins and stickers, or resolve legacy inventory and market links through Steam.
 
@@ -82,7 +83,7 @@ npx cs2inspect --help
 
 ## Support
 
-If this library saves you time, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a). Sponsorships help keep this library and node-cs2 in sync with CS2 updates.
+If this library saves you time, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a) or a one-off [donation via PayPal](https://www.paypal.com/paypalme/sakoacom). Sponsorships help keep this library and node-cs2 in sync with CS2 updates.
 
 ## Contributing
 

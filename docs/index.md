@@ -54,4 +54,4 @@ Steam and Game Coordinator access comes from [node-cs2](https://github.com/sak0a
 
 ## Support the project
 
-CS2 Inspect and node-cs2 are maintained in spare time and kept in sync with CS2 protocol updates. If they save you work, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a). ♥
+CS2 Inspect and node-cs2 are maintained in spare time and kept in sync with CS2 protocol updates. If they save you work, consider [sponsoring on GitHub](https://github.com/sponsors/sak0a) or a one-off [donation via PayPal](https://www.paypal.com/paypalme/sakoacom). ♥
