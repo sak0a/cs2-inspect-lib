@@ -14,7 +14,13 @@ Use Node.js **22.12 or newer**.
 ```sh [npm]
 npm install cs2-inspect-lib
 ```
-```sh [Bun]
+```sh [pnpm]
+pnpm add cs2-inspect-lib
+```
+```sh [yarn]
+yarn add cs2-inspect-lib
+```
+```sh [bun]
 bun add cs2-inspect-lib
 ```
 :::

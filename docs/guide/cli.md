@@ -4,12 +4,42 @@ description: Use the cs2inspect command-line tool to encode, decode, inspect and
 
 # Command line
 
-Install globally or use the local binary through `npx`:
+The package installs a `cs2inspect` command. The command name differs from the package name, so one-off runners need the package passed explicitly.
 
-```sh
-npm install -g cs2-inspect-lib
-cs2inspect --help
+### Run without installing
+
+::: code-group
+```sh [npm]
+npx -p cs2-inspect-lib cs2inspect --help
 ```
+```sh [pnpm]
+pnpm --package=cs2-inspect-lib dlx cs2inspect --help
+```
+```sh [yarn]
+yarn dlx -p cs2-inspect-lib cs2inspect --help
+```
+```sh [bun]
+bunx -p cs2-inspect-lib cs2inspect --help
+```
+:::
+
+`yarn dlx` requires Yarn 2 or newer.
+
+### Install globally
+
+::: code-group
+```sh [npm]
+npm install -g cs2-inspect-lib
+```
+```sh [pnpm]
+pnpm add -g cs2-inspect-lib
+```
+```sh [bun]
+bun add -g cs2-inspect-lib
+```
+:::
+
+Then run `cs2inspect --help`. Inside a project that already depends on the library, `npx cs2inspect` (or your package manager's equivalent) uses the local install.
 
 ## Create a link
 

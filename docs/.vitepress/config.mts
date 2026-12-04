@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import llmstxt, { copyOrDownloadAsMarkdownButtons } from 'vitepress-plugin-llms'
+import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 
 const repo = 'https://github.com/sak0a/cs2-inspect-lib'
 const nodeCs2 = 'https://github.com/sak0a/node-cs2'
@@ -16,6 +17,7 @@ export default defineConfig({
   lastUpdated: true,
   vite: {
     plugins: [
+      groupIconVitePlugin(),
       llmstxt({
         description: 'TypeScript library for encoding and decoding Counter-Strike 2 inspect URLs, with optional Steam Game Coordinator lookups through node-cs2.',
         details: [
@@ -30,6 +32,7 @@ export default defineConfig({
   markdown: {
     config(md) {
       md.use(copyOrDownloadAsMarkdownButtons)
+      md.use(groupIconMdPlugin)
     }
   },
   themeConfig: {

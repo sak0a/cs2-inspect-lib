@@ -16,6 +16,10 @@ Requires Node.js **22.12+**.
 
 ```sh
 npm install cs2-inspect-lib
+# or
+pnpm add cs2-inspect-lib
+yarn add cs2-inspect-lib
+bun add cs2-inspect-lib
 ```
 
 ## Quick start
@@ -58,8 +62,8 @@ Embedded links do not need Steam credentials. Legacy `S…A…D…` and `M…A�
 ## CLI
 
 ```sh
-npx cs2inspect encode --weapon AK_47 --paint 44 --seed 661 --float 0.15
-npx cs2inspect --help
+npx -p cs2-inspect-lib cs2inspect encode --weapon AK_47 --paint 44 --seed 661 --float 0.15
+npx -p cs2-inspect-lib cs2inspect --help
 ```
 
 ## Documentation
